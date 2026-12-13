@@ -1,0 +1,300 @@
+{
+  "checkedAt": "2026-12-13T14:36:15.718448+00:00",
+  "website": "https://runner-cpu.github.io/River-of-Life/",
+  "deploymentCommit": "61803cceac9686c2822bb5e49c2020abba6bb8f4",
+  "workflowUrl": "https://github.com/runner-cpu/River-of-Life/actions/runs/49121442466",
+  "homepageHttpStatus": 200,
+  "entryScript": "./assets/index-B0faduGA.js",
+  "releaseContentSha256": "0b4c67fcf04fafe8b5bdd1bed9f93a503145907797b23e5a81bfb2bd0110c738",
+  "serviceWorkerRevision": "59b5d44bb7ef",
+  "indexSha256": "36daf9e046eda8fab842ae64a6ce5393d6b136d75cec84a4790554de53b64209",
+  "verifiedFileCount": 34,
+  "includesWorkerAndManifest": true,
+  "comparison": "Public HTTP 200 response bodies compared to a fresh build of the deployment commit with LF checkout. Hash list sorted by path. The index.html row uses the public site root.",
+  "files": [
+    {
+      "path": "assets/icons-BhmOmOak.js",
+      "sha256": "61691aec0a1673353609db7b022a9de0698bb6c13c2c239c0ba27c1a595ed642"
+    },
+    {
+      "path": "assets/index-B0faduGA.js",
+      "sha256": "2d51bf62eac21012f4808dc138f38b91ef54e7cd35a8d3c68c1b0fef914d7030"
+    },
+    {
+      "path": "assets/index-DXysDs2C.css",
+      "sha256": "383a47101482cd916687ab4fdee17e2f61f6dc0606ca6e6b7bb3e2f637dae86f"
+    },
+    {
+      "path": "assets/model-viewer-CnKzYxKo.js",
+      "sha256": "bb5cb6bc6ded587740a825f7b506d7d8572b1ca2ac2b27306d5f7bc8d560b364"
+    },
+    {
+      "path": "assets/three-i2RyLK-V.js",
+      "sha256": "a6135a7835258cf7b5e6f9c46e0f029f182402bc4634a31bb1d6afe65c9d26ff"
+    },
+    {
+      "path": "draco/draco_decoder.js",
+      "sha256": "8625489da79a805f4f2a7d511c3e52d8b4085608a9d2a4d5f4f9de5db0aea04f"
+    },
+    {
+      "path": "draco/draco_decoder.wasm",
+      "sha256": "a680d927bed9cb864ddbd63521868891af2bfbe755092761b4837487618df8ac"
+    },
+    {
+      "path": "draco/draco_wasm_wrapper.js",
+      "sha256": "8bb2952d2ba7d67e1414f8df819410cb0434a666be53f671fff75f68843d76f6"
+    },
+    {
+      "path": "favicon.svg",
+      "sha256": "8c99b65b52f8ced380e3d7ab29352b459fc621e7004c15546dd3522feec2a27c"
+    },
+    {
+      "path": "index.html",
+      "sha256": "36daf9e046eda8fab842ae64a6ce5393d6b136d75cec84a4790554de53b64209"
+    },
+    {
+      "path": "licenses/CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "path": "licenses/draco-Apache-2.0.txt",
+      "sha256": "d3709b0fb4b8a94bbb1d02b8a2e484f258b0d9c5c5a01f940391f3fe662cd1a4"
+    },
+    {
+      "path": "licenses/lucide-ISC.txt",
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
+    },
+    {
+      "path": "licenses/model-viewer-Apache-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "licenses/three-MIT.txt",
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+    },
+    {
+      "path": "models/ATTRIBUTION.md",
+      "sha256": "cd713a6596b8ae6f0fbfe81d9b2776ea21af442135726c6817eeba5337e17449"
+    },
+    {
+      "path": "models/LICENSE-Quaternius.txt",
+      "sha256": "8328f3ff08a97bd7dfeac1c1c1d661bf3350d954420614622c5d349770eab959"
+    },
+    {
+      "path": "models/LICENSE-Smithsonian.txt",
+      "sha256": "6ca41b776ae1d901b4a95dddac4edd4b1c9df9c711b15d22c23f87af5a0a8348"
+    },
+    {
+      "path": "models/anomalocaris.glb",
+      "sha256": "6289f0f0fa8d6e7203d4f85839dec78b32682fbea3af7b0fa92bb8a64ea05537"
+    },
+    {
+      "path": "models/apatosaurus.glb",
+      "sha256": "5ee493026e91d8f476ee1163b20b24a042f9b254b21c35b425bde005195bba0a"
+    },
+    {
+      "path": "models/archaeopteryx.glb",
+      "sha256": "0332f1c65dd7066e634e8b9a825b107c632d6b9510fd3102e0546b1ed37f9d35"
+    },
+    {
+      "path": "models/dimetrodon.glb",
+      "sha256": "83dd3e22e7296310ef299766747d14ed73aeaaa6a9df68da27d586893cad6f9b"
+    },
+    {
+      "path": "models/hallucigenia.glb",
+      "sha256": "84c761cd3eb485f18006d64164ea78fa417baf8c30f98e4868b70b143b93f339"
+    },
+    {
+      "path": "models/lystrosaurus.glb",
+      "sha256": "67a60f59efb66447342d2a83fd559a61b2d07ad7d2e145a2c1f867204fe65abd"
+    },
+    {
+      "path": "models/mammoth.glb",
+      "sha256": "74937b6470d9cc33e2ad0238125b3b69db2e83e55d3074081de0dcfdfee237f2"
+    },
+    {
+      "path": "models/manifest.json",
+      "sha256": "2ba693c7569c71a60f06863f0cea32c7f532fb518ef810d278e341ea1472c5ef"
+    },
+    {
+      "path": "models/megalodon.glb",
+      "sha256": "25342d9fd0d84efc147838684c376fec201f1e7282c897ca66b0c492a53a1090"
+    },
+    {
+      "path": "models/mosasaurus.glb",
+      "sha256": "8f24a95e1da246d2055a15dccd5bae8dc37bb82444b5ec8912e7af32e33ccef4"
+    },
+    {
+      "path": "models/opabinia.glb",
+      "sha256": "952c15bd13bcfcce63f24cacf36cf2ec926b251677dd9be87691a08bdd125165"
+    },
+    {
+      "path": "models/stegosaurus.glb",
+      "sha256": "866e70b637d95bd41d6e6e3d2eee571bf72b3be67e8ea3d90fe92fa8415ad031"
+    },
+    {
+      "path": "models/triceratops.glb",
+      "sha256": "e55739c34295eca3edbbbdf3c22fb63f08d8c5498c4ff38bf52cff76edb6a2b4"
+    },
+    {
+      "path": "models/tyrannosaurus.glb",
+      "sha256": "db9ac047e63a20bd1f33dd3094415fbca2c003ac08b08bd92d4a998f8659061d"
+    },
+    {
+      "path": "offline-manifest.json",
+      "sha256": "39e0c97e58c7808e967f8af32abe48497e358ea431ca92355f19de20b924a956"
+    },
+    {
+      "path": "sw.js",
+      "sha256": "b3e2277073e21ee196e5d0684b6ada3bc260531ac91b933d23859f8314d10c02"
+    }
+  ],
+  "localWindowsComparison": {
+    "differentFiles": [
+      "index.html",
+      "sw.js"
+    ],
+    "reason": "CRLF in the Windows output of index.html; the service worker includes the hash of index.html and its own derived revision. The other 32 files match the Windows package."
+  },
+  "workflow": {
+    "checkedAt": "2026-12-13T14:36:09.9005475Z",
+    "url": "https://github.com/runner-cpu/River-of-Life/actions/runs/49121442466",
+    "commit": "61803cceac9686c2822bb5e49c2020abba6bb8f4",
+    "result": "Success",
+    "jobs": [
+      {
+        "url": "https://github.com/runner-cpu/River-of-Life/actions/runs/49121442466/job/151103438236",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:26:51Z",
+            "completed-at": "2026-12-13T14:26:54Z"
+          },
+          {
+            "name": "Run actions/checkout@v6",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:26:54Z",
+            "completed-at": "2026-12-13T14:26:59Z"
+          },
+          {
+            "name": "Run actions/setup-node@v6",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:26:59Z",
+            "completed-at": "2026-12-13T14:27:03Z"
+          },
+          {
+            "name": "Run npm ci",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:27:03Z",
+            "completed-at": "2026-12-13T14:27:11Z"
+          },
+          {
+            "name": "Run npm test",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:27:11Z",
+            "completed-at": "2026-12-13T14:27:15Z"
+          },
+          {
+            "name": "Run npm run build",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:27:15Z",
+            "completed-at": "2026-12-13T14:27:21Z"
+          },
+          {
+            "name": "Run npx playwright install --with-deps chromium",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:27:21Z",
+            "completed-at": "2026-12-13T14:27:56Z"
+          },
+          {
+            "name": "Run npm run test:e2e",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:27:56Z",
+            "completed-at": "2026-12-13T14:33:55Z"
+          },
+          {
+            "name": "Run npm run verify:build",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:33:55Z",
+            "completed-at": "2026-12-13T14:33:55Z"
+          },
+          {
+            "name": "Preserve verification results",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:33:55Z",
+            "completed-at": "2026-12-13T14:33:57Z"
+          },
+          {
+            "name": "Run actions/configure-pages@v5",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:33:57Z",
+            "completed-at": "2026-12-13T14:33:57Z"
+          },
+          {
+            "name": "Run actions/upload-pages-artifact@v4",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:33:57Z",
+            "completed-at": "2026-12-13T14:34:00Z"
+          },
+          {
+            "name": "Post Run actions/setup-node@v6",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:34:00Z",
+            "completed-at": "2026-12-13T14:34:03Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v6",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:34:03Z",
+            "completed-at": "2026-12-13T14:34:03Z"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:34:03Z",
+            "completed-at": "2026-12-13T14:34:03Z"
+          }
+        ]
+      },
+      {
+        "url": "https://github.com/runner-cpu/River-of-Life/actions/runs/49121442466/job/151105878077",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:34:10Z",
+            "completed-at": "2026-12-13T14:34:12Z"
+          },
+          {
+            "name": "Deploy",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:34:12Z",
+            "completed-at": "2026-12-13T14:34:19Z"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success",
+            "started-at": "2026-12-13T14:34:19Z",
+            "completed-at": "2026-12-13T14:34:19Z"
+          }
+        ]
+      }
+    ]
+  },
+  "browser": {
+    "checkedAt": "2026-12-13T14:36:08.961Z",
+    "url": "https://runner-cpu.github.io/River-of-Life/",
+    "browser": "Chromium 156.0.8078.4",
+    "viewport": "390x844",
+    "checks": [
+      "Six hotspots and three featured exhibits",
+      "Mosasaurus shared exhibit opens read-only on reload",
+      "Combined search returns only Mosasaurus",
+      "Archaeopteryx shared inquiry on reload",
+      "All ten lab endpoint differences match the archived sample"
+    ],
+    "errors": [],
+    "failed": []
+  }
+}

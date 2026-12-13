@@ -4,7 +4,7 @@
 
 在线体验：[https://runner-cpu.github.io/River-of-Life/](https://runner-cpu.github.io/River-of-Life/)；源码仓库：[runner-cpu/River-of-Life](https://github.com/runner-cpu/River-of-Life)；[详细项目介绍PDF](../project-introduction.pdf)。网站可直接在浏览器访问，无需安装或注册。
 
-本地新版的[综合审计](../audits/2026-12-13-comprehensive-improvement.md)和 [32 页介绍](../project-introduction.pdf)已同步。软件验证结果见[验收摘要](../../evidence/audit-2026-12-13/validation.json)。公开站点最近一次完整核验对应[11 月 25 日版本](../../evidence/publication-verification-2026-11-25.json)，本次演示请使用本地包。此前的[十维复核](../audits/2026-11-25-improvement-report.md)保留备查。[始祖鸟教师审读单](archaeopteryx-teacher-review.md)仍待真实参与者填写。
+本地新版的[综合审计](../audits/2026-12-13-comprehensive-improvement.md)和 [32 页介绍](../project-introduction.pdf)已同步。软件验证结果见[验收摘要](../../evidence/audit-2026-12-13/validation.json)。公开站点已更新至 12 月版本，见[12 月发布核验](../../evidence/publication-verification-2026-12-13.json)。PDF 和本地包保留部署前的验收记录。此前的[十维复核](../audits/2026-11-25-improvement-report.md)保留备查。[始祖鸟教师审读单](archaeopteryx-teacher-review.md)仍待真实参与者填写。
 
 ## 建议主张
 

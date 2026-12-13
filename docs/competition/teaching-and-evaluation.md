@@ -4,7 +4,7 @@
 
 ## 课前准备
 
-使用 2026-12-13 本地展示包。教师可以从首页进入始祖鸟活动，或在运行中的站点地址后加 `#inquiry/feathers-and-evidence`。复制探究链接会让接收者从初始判断开始。教师电脑上的 `127.0.0.1` 地址仅适合本机投影，多台设备需要能访问同一版本的站点，或在各自设备启动本地包。
+可直接分享[在线始祖鸟探究](https://runner-cpu.github.io/River-of-Life/#inquiry/feathers-and-evidence)，也可使用 2026-12-13 本地展示包。教师可以从首页进入始祖鸟活动，或在运行中的站点地址后加 `#inquiry/feathers-and-evidence`。复制探究链接会让接收者从初始判断开始。教师电脑上的 `127.0.0.1` 地址仅适合本机投影，多台设备需要能访问同一版本的站点，或在各自设备启动本地包。
 
 ## 一次 15 分钟活动
 
@@ -54,7 +54,7 @@
 
 ## 新版归类讨论与判断交换（待试测）
 
-2026-12-13 本地版通过 [265 项单元测试和 103 项完整生产 Chromium 回归](../../evidence/audit-2026-12-13/validation.json)。[Firefox 和 WebKit](../../evidence/audit-2026-12-13/browser-smoke.json)各补充抽查 5 项。最近一次有完整线上核验的版本为 [2026-11-25 的 b97206e](../../evidence/publication-verification-2026-11-25.json)。12 月改进尚未部署。2026-11-12 的 [135 项单元和 69 项浏览器验证](../../evidence/acceptance.md)、[发布](../../evidence/publication-verification.json)与[工作流](../../evidence/pages-workflow-verification.json)保留为历史证据。
+2026-12-13 本地版通过 [265 项单元测试和 103 项完整生产 Chromium 回归](../../evidence/audit-2026-12-13/validation.json)。[Firefox 和 WebKit](../../evidence/audit-2026-12-13/browser-smoke.json)各补充抽查 5 项。[2026-12-13 的 61803cc](../../evidence/publication-verification-2026-12-13.json) 已部署到 [GitHub Pages](https://runner-cpu.github.io/River-of-Life/)。2026-11-12 的 [135 项单元和 69 项浏览器验证](../../evidence/acceptance.md)、[发布](../../evidence/publication-verification.json)与[工作流](../../evidence/pages-workflow-verification.json)保留为历史证据。
 
 5至8分钟改为逐卡说明“支持、无关、反对、需要更多信息”，先说卡片与自己原判断的关系，再看只读图。教师不要求全班采用相同归类，也不把颜色/连线当正确答案；让学生指出支持范围及仍缺证据。8至11分钟先各自完成迁移和解释并导出JSON，再经参与者同意在同设备/本地文件之间交换。完成本人的活动后导入同主题文件，先读共同来源范围，再阅读“具体差异”文本列表，口头解释差异来自原判断、归类还是理由。可用纸面/口述替代文件交换，不收姓名。
 

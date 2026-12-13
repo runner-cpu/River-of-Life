@@ -1,6 +1,6 @@
 # 提交准备状态
 
-2026-12-13 本地版通过 [265 项单元测试和 103 项完整生产 Chromium 回归](../../evidence/audit-2026-12-13/validation.json)。[Firefox 和 WebKit](../../evidence/audit-2026-12-13/browser-smoke.json)各补充抽查 5 项。最近一次有完整线上核验的版本为 [2026-11-25 的 b97206e](../../evidence/publication-verification-2026-11-25.json)。12 月改进尚未部署。2026-11-12 的 [135 项单元和 69 项浏览器验证](../../evidence/acceptance.md)、[发布](../../evidence/publication-verification.json)与[工作流](../../evidence/pages-workflow-verification.json)保留为历史证据。
+2026-12-13 本地版通过 [265 项单元测试和 103 项完整生产 Chromium 回归](../../evidence/audit-2026-12-13/validation.json)。[Firefox 和 WebKit](../../evidence/audit-2026-12-13/browser-smoke.json)各补充抽查 5 项。[2026-12-13 的 61803cc](../../evidence/publication-verification-2026-12-13.json) 已部署到 [GitHub Pages](https://runner-cpu.github.io/River-of-Life/)。2026-11-12 的 [135 项单元和 69 项浏览器验证](../../evidence/acceptance.md)、[发布](../../evidence/publication-verification.json)与[工作流](../../evidence/pages-workflow-verification.json)保留为历史证据。
 
 以下每项按“已有证据—尚缺什么—最小行动—完成凭据”组织；原条件继续保留，不构成报名资格或教学效果结论。
 
@@ -26,7 +26,7 @@
 
 **署名、团队与签署。** 已有证据：CREDITS与AI_USAGE已披露开放资产、代码/SVG/文档辅助。尚缺什么：真实作者/学校/团队、签署原创声明、签字盖章和软著申报未完成。最小行动：由实际报名负责人核对真实贡献并填写目标表格。完成凭据：真实名单、贡献确认、按要求签署的文件及实际申报凭据。
 
-**公开访问与新版发布。** [11 月 25 日的发布核验](../../evidence/publication-verification-2026-11-25.json)对应 `b97206e` 的 34 个文件。12 月本地版本尚未发布。获准发布后需重新检查工作流、首页、缓存版本、完整站点文件及共享入口，并保留线上核验记录。展示包只对应其清单所列构建。
+**公开访问与新版发布。** [11 月 25 日的发布核验](../../evidence/publication-verification-2026-11-25.json)对应 `b97206e` 的 34 个文件。[12 月 13 日的发布核验](../../evidence/publication-verification-2026-12-13.json)对应 `61803cc`，34 个公网文件与该提交按 LF 换行重新构建的产物逐一匹配，首页、分享、搜索和实验室已在公网复验。展示包只对应其清单所列构建。
 
 **具体赛事适配。** 已有证据：可复用科普教育材料；2026计算机设计大赛指定数媒类别古建主题限制有历史核对。尚缺什么：目标赛事/届次/类别/资格/题材/模板/截止时间未指定。最小行动：按当届官方规则逐项核对，不外推2027主题。完成凭据：官方规则日期/链接、资格确认、主题与材料映射、实际提交凭据。
 

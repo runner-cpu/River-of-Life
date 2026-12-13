@@ -42,7 +42,7 @@
 
 ## 新版排练与补充答辩
 
-2026-12-13 本地版通过 [265 项单元测试和 103 项完整生产 Chromium 回归](../../evidence/audit-2026-12-13/validation.json)。[Firefox 和 WebKit](../../evidence/audit-2026-12-13/browser-smoke.json)各补充抽查 5 项。最近一次有完整线上核验的版本为 [2026-11-25 的 b97206e](../../evidence/publication-verification-2026-11-25.json)。12 月改进尚未部署。2026-11-12 的 [135 项单元和 69 项浏览器验证](../../evidence/acceptance.md)、[发布](../../evidence/publication-verification.json)与[工作流](../../evidence/pages-workflow-verification.json)保留为历史证据。
+2026-12-13 本地版通过 [265 项单元测试和 103 项完整生产 Chromium 回归](../../evidence/audit-2026-12-13/validation.json)。[Firefox 和 WebKit](../../evidence/audit-2026-12-13/browser-smoke.json)各补充抽查 5 项。[2026-12-13 的 61803cc](../../evidence/publication-verification-2026-12-13.json) 已部署到 [GitHub Pages](https://runner-cpu.github.io/River-of-Life/)。2026-11-12 的 [135 项单元和 69 项浏览器验证](../../evidence/acceptance.md)、[发布](../../evidence/publication-verification.json)与[工作流](../../evidence/pages-workflow-verification.json)保留为历史证据。
 
 三分钟为排练目标，内容较多可将课堂切换段替换为预先准备的同主题JSON：本人完成后导入，阅读“具体差异”文本列表，指出同源材料也可形成不同归类。文件是讲解样例，不冒充学生数据。展示前核对包内 `package-manifest.json` 与本地验收记录的构建摘要。
 

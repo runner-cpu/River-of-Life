@@ -2,7 +2,7 @@
 
 《生命长河》是一座在浏览器运行的生命演化史科普馆。它面向小学高年级与初中阶段的课堂试用，让学习者沿八个纪元观察生命、阅读档案、纠正误区，再把结论与证据联系起来。目标年龄与活动时长是设计假设，尚待教师和学生试测。
 
-在线体验：[https://runner-cpu.github.io/River-of-Life/](https://runner-cpu.github.io/River-of-Life/)。公开版免安装、免注册。最近一次完整线上核验为 2026-11-25。以下新功能对应 2026-12-13 本地展示包，尚未部署。
+在线体验：[https://runner-cpu.github.io/River-of-Life/](https://runner-cpu.github.io/River-of-Life/)。公开版免安装、免注册。以下功能已于 2026-12-13 上线，见[12 月发布核验](../../evidence/publication-verification-2026-12-13.json)。
 
 源码仓库：[runner-cpu/River-of-Life](https://github.com/runner-cpu/River-of-Life)；详细资料见[完整项目介绍](../project-introduction.md)与[PDF](../project-introduction.pdf)。网站已于2026年10月30日上线。
 

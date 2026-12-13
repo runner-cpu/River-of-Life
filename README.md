@@ -4,13 +4,13 @@
 
 [在线体验](https://runner-cpu.github.io/River-of-Life/) · [15 分钟课堂活动](docs/competition/teaching-and-evaluation.md) · [32 页项目介绍](docs/project-introduction.pdf) · [纠错与贡献](CONTRIBUTING.md)
 
-在线版免安装、免注册。最近一次公开发布核验为 **2026-11-25**。下方介绍和截图对应 **2026-12-13 本地改进版**，尚未部署。要试用新检索、分享链接和十次实验，请先按下方步骤运行本地版。
+**2026-12-13 已上线** · 免安装、免注册。可直接打开[沧龙只读档案](https://runner-cpu.github.io/River-of-Life/#species/mosasaurus)、[始祖鸟证据探究](https://runner-cpu.github.io/River-of-Life/#inquiry/feathers-and-evidence)或[演化实验室](https://runner-cpu.github.io/River-of-Life/#lab)。[发布工作流](https://github.com/runner-cpu/River-of-Life/actions/runs/49121442466)通过，已[逐文件核对线上站点](evidence/publication-verification-2026-12-13.json)。
 
 ![生命长河首页，可从前寒武纪展景点击六个生命名称，也可跨纪元打开三个重点档案](evidence/audit-2026-12-13/journey-1440.png)
 
 ## 从一个问题开始
 
-| 想做什么 | 在本地版试一试 | 可以带走什么 |
+| 想做什么 | 在展馆试一试 | 可以带走什么 |
 | --- | --- | --- |
 | 找到沧龙 | 在图鉴输入 `白垩纪 海洋 捕食`，打开唯一命中的档案，查看类群和来源 | 指向该展品的只读链接 |
 | 讨论始祖鸟 | 首页选「3 分钟证据探究」，记录判断、给证据归类，再解释一个新情境 | 可打印的个人记录和供同主题讨论的 JSON |
@@ -22,7 +22,7 @@
 
 - [36 维综合审计与改进](docs/audits/2026-12-13-comprehensive-improvement.md)涵盖四个同类项目、取舍依据、复核步骤、界面截图和待验证项。
 - [12 月验收摘要](evidence/audit-2026-12-13/validation.json)记录 265 项单元测试及 103 项生产 Chromium 回归通过。[Firefox 和 WebKit](evidence/audit-2026-12-13/browser-smoke.json)各通过 5 项补充抽查。
-- [详细介绍](docs/project-introduction.md)与 [PDF](docs/project-introduction.pdf)同步至 2026-12-13，含 24 个章节、课堂案例、实验数据、实际画面和技术架构。
+- [详细介绍](docs/project-introduction.md)与 [PDF](docs/project-introduction.pdf)同步至 2026-12-13，含 24 个章节、课堂案例、实验数据、实际画面和技术架构。两份介绍按部署前的验收快照存档，发布状态以[交付记录](docs/delivery-status.md)为准。
 - [始祖鸟教师审读单](docs/competition/archaeopteryx-teacher-review.md)可用于逐个问题核对证据和表述。
 - [交付状态](docs/delivery-status.md)列出未完成项。已核验 13 个外部三维模型的许可，另有 35 个原创结构示意。原目标至少 24 个合格外部模型，真机 AR、专业审校、课堂试测和参赛成片仍待完成。
 
@@ -54,7 +54,7 @@ npm run preview         # 预览 dist，通常为 http://localhost:4173
 
 ## 怎么体验
 
-在本地地址末尾添加 `#species/mosasaurus` 可只读打开沧龙。添加 `#inquiry/feathers-and-evidence`、`#inquiry/sea-and-family` 或 `#inquiry/fins-and-land` 可以从对应问题开始。档案和探究的复制按钮只分享展览地址，不包含记录、答案或网址原有的查询参数。剪贴板不可用时会选中文本供手动复制。跨设备分享需要对方能访问相同版本的站点，`localhost` 只指向接收者自己的电脑。
+在展馆地址末尾添加 `#species/mosasaurus` 可只读打开沧龙。添加 `#inquiry/feathers-and-evidence`、`#inquiry/sea-and-family` 或 `#inquiry/fins-and-land` 可以从对应问题开始。档案和探究的复制按钮只分享展览地址，不包含记录、答案或网址原有的查询参数。剪贴板不可用时会选中文本供手动复制。跨设备分享需要对方能访问相同版本的站点，`localhost` 只指向接收者自己的电脑。
 
 - 首页「3 分钟证据探究」：选始祖鸟、沧龙或提塔利克鱼，记录判断、观察查证、四类归类、查看关系反馈、解释新情境，最后导出可打印记录。支持文字路线；记录只在本次窗口保留，不自动评分自由文字，归类和解释不写入个人存档；个人成功导出满足条件时可记录零点行为徽章。
 - 「演化实验室」下方「同一个起点，两个环境」：先预测，用相同初始种群与随机种子比较 0% 干旱和上方选定环境，查看 30 代曲线、逐代数据并导出 CSV。改变参数后需要重新运行，既有结果不会被悄悄改写。
