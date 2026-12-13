@@ -1,13 +1,13 @@
 {
-  "measuredAt": "2026-10-30T12:13:20.487Z",
+  "measuredAt": "2026-12-13T12:49:16.071Z",
   "kind": "structural render counts only; headless FPS deliberately excluded",
   "triangleBudget": 150000,
   "scenes": [
     {
       "chapter": 1,
       "name": "前寒武纪",
-      "triangles": 71280,
-      "drawCalls": 237,
+      "triangles": 70256,
+      "drawCalls": 229,
       "hotspots": [
         "cyanobacteria",
         "stromatolites",
@@ -21,8 +21,8 @@
     {
       "chapter": 2,
       "name": "寒武纪",
-      "triangles": 87651,
-      "drawCalls": 171,
+      "triangles": 87059,
+      "drawCalls": 166,
       "hotspots": [
         "trilobite",
         "anomalocaris",
@@ -40,8 +40,8 @@
     {
       "chapter": 3,
       "name": "奥陶纪—泥盆纪",
-      "triangles": 53208,
-      "drawCalls": 171,
+      "triangles": 52840,
+      "drawCalls": 168,
       "hotspots": [
         "dunkleosteus",
         "cephalaspis",
@@ -55,8 +55,8 @@
     {
       "chapter": 4,
       "name": "石炭纪—二叠纪",
-      "triangles": 80316,
-      "drawCalls": 184,
+      "triangles": 77980,
+      "drawCalls": 176,
       "hotspots": [
         "eryops",
         "meganeura",
@@ -72,8 +72,8 @@
     {
       "chapter": 5,
       "name": "三叠纪",
-      "triangles": 84176,
-      "drawCalls": 144,
+      "triangles": 81648,
+      "drawCalls": 134,
       "hotspots": [
         "lystrosaurus",
         "coelophysis",
@@ -89,8 +89,8 @@
     {
       "chapter": 6,
       "name": "侏罗纪—白垩纪",
-      "triangles": 74632,
-      "drawCalls": 101,
+      "triangles": 70700,
+      "drawCalls": 90,
       "hotspots": [
         "apatosaurus",
         "stegosaurus",
@@ -110,8 +110,8 @@
     {
       "chapter": 7,
       "name": "古近纪—新近纪",
-      "triangles": 63786,
-      "drawCalls": 145,
+      "triangles": 62478,
+      "drawCalls": 134,
       "hotspots": [
         "hyracotherium",
         "megalodon",
@@ -125,8 +125,8 @@
     {
       "chapter": 8,
       "name": "第四纪",
-      "triangles": 45376,
-      "drawCalls": 97,
+      "triangles": 45088,
+      "drawCalls": 95,
       "hotspots": [
         "homo-sapiens",
         "neanderthal",

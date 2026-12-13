@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-12-13T13:42:43.292Z",
+  "releaseContentSha256": "4a98ccc7bc2c5b4b21f84c905193191560a44d17bcc248280b2d870d198ed706",
+  "platform": "win32",
+  "scope": "Supplemental headless Playwright checks at 390x844. Reduced motion, service workers blocked. No physical devices, Safari app, offline, AR or FPS tests.",
+  "runs": [
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "checks": [
+        "Home, six visible labels and no horizontal overflow",
+        "Combined search finds Mosasaurus only",
+        "Shared card is read-only and closes to catalog",
+        "Shared inquiry opens its initial question",
+        "10 paired rows and no horizontal overflow"
+      ],
+      "pageErrors": [],
+      "webglFallback": false,
+      "passed": true
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "checks": [
+        "Home, six visible labels and no horizontal overflow",
+        "Combined search finds Mosasaurus only",
+        "Shared card is read-only and closes to catalog",
+        "Shared inquiry opens its initial question",
+        "10 paired rows and no horizontal overflow"
+      ],
+      "pageErrors": [],
+      "webglFallback": false,
+      "passed": true
+    }
+  ]
+}

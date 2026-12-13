@@ -1,3 +1,5 @@
+import { mountShare } from './share';
+import { inquiries } from '../content/inquiries';
 import { specimenFieldLabels } from '../content/specimen-fields';
 import { mountSpecimenAnnotations } from './specimen-annotations';
 import type { Species } from '../core/types';
@@ -10,11 +12,12 @@ type Viewer = HTMLElement & { autoRotate: boolean };
 // a later attempt, preserving the network URL and the offline cache entry.
 const modelLoadVersions = new Map<string, number>();
 
-export function showSpecimen(s: Species, store: GameStore, onLab: () => void, options: { readOnly?: boolean; canWrite?: () => boolean } = {}) {
+export function showSpecimen(s: Species, store: GameStore, onLab: () => void, options: { readOnly?: boolean; canWrite?: () => boolean; onInquiry?: (id: string) => void } = {}) {
   const readOnly = () => options.readOnly === true || options.canWrite?.() === false;
   const accessible = store.state.unlockedChapters.includes(s.chapter);
   const gained = accessible && !readOnly() ? store.observe(s.id) : 0;
   if (gained) toast(`发现${s.name} · +${gained} 演化点`);
+  const topic = options.onInquiry && inquiries.find(a => a.speciesId === s.id);
   const { dialog, close } = modal(s.name, `
     <div class="specimen-layout">
       <div class="specimen-left"><div class="model-stage" id="model-stage"><span class="stage-loading">${icon('LoaderCircle')} 正在准备展台</span></div>
@@ -23,8 +26,10 @@ export function showSpecimen(s: Species, store: GameStore, onLab: () => void, op
       <div id="specimen-annotations"></div><div id="model-load-notice" role="status" hidden></div><div id="size-comparison" hidden></div>
       <div class="provenance" id="model-credit">模型用于解释身体结构；颜色、姿态与运动为艺术示意，不是化石扫描。</div></div>
       <div class="specimen-copy"><span class="eyebrow">${escape(s.latin)}</span><div class="specimen-meta"><span>${escape(s.period)}</span><span>${s.rarity === 'star' ? '明星物种' : s.rarity === 'rare' ? '珍稀发现' : '生命档案'}</span></div>
+      <div class="exhibit-share"></div>
       <h3>${specimenFieldLabels.definition}</h3><p class="definition">${escape(s.definition)}</p>
-      <dl class="facts"><div><dt>${specimenFieldLabels.period}</dt><dd>约 ${s.startMya}–${s.endMya} 百万年前</dd></div><div><dt>体型</dt><dd>${escape(s.sizeLabel)}</dd></div><div><dt>${specimenFieldLabels.diet}</dt><dd>${escape(s.diet)}</dd></div><div><dt>${specimenFieldLabels.habitat}</dt><dd>${escape(s.habitat)}</dd></div></dl>
+      ${topic ? `<button class="topic-link" id="specimen-inquiry">${icon('Compass',19)}<span>证据探究<strong>${escape(topic.title)}</strong></span>${icon('ArrowRight',16)}</button>` : ''}
+      <dl class="facts"><div class="taxonomy"><dt>类群与档案范围</dt><dd>${escape(s.taxonomy)}</dd></div><div><dt>${specimenFieldLabels.period}</dt><dd>约 ${s.startMya}–${s.endMya} 百万年前</dd></div><div><dt>体型</dt><dd>${escape(s.sizeLabel)}</dd></div><div><dt>${specimenFieldLabels.diet}</dt><dd>${escape(s.diet)}</dd></div><div><dt>${specimenFieldLabels.habitat}</dt><dd>${escape(s.habitat)}</dd></div></dl>
       <div class="fact-block"><h3>${icon('Sparkles', 16)} ${specimenFieldLabels.fact}</h3><p>${escape(s.fact)}</p></div>
       <div class="fact-block misconception"><h3>${icon('Focus', 16)} ${specimenFieldLabels.misconception}</h3><p>${escape(s.misconception)}</p></div>
       <p class="extinction"><strong>它的后来</strong> ${escape(s.extinction)}</p>
@@ -34,6 +39,8 @@ export function showSpecimen(s: Species, store: GameStore, onLab: () => void, op
       <div id="darwin-guide">${guideMarkup(s)}</div>
       <button class="text-btn lab-link" id="specimen-lab" ${options.readOnly ? 'disabled' : ''}>在实验室理解自然选择 ${icon('ArrowRight', 16)}</button></div>
     </div>`, true);
+  mountShare(dialog.querySelector<HTMLElement>('.exhibit-share')!, {kind:'species', id:s.id});
+  if (topic) dialog.querySelector('#specimen-inquiry')!.addEventListener('click', () => { close(); options.onInquiry?.(topic.id); });
   const annotations = mountSpecimenAnnotations(dialog, s.id);
   let stage: SpecimenStage | undefined;
   let model: Viewer | undefined;
@@ -56,15 +63,23 @@ export function showSpecimen(s: Species, store: GameStore, onLab: () => void, op
     annotations.bind(undefined,undefined);clearTimeout(loadTimer);stage?.dispose();stage=undefined;model=undefined;container.innerHTML='';
     container.dataset.state=reason?'fallback':'diagram';representation.textContent='原创结构示意';credit.textContent=diagramCredit;
     try {stage=new SpecimenStage(container,s,store.state.settings.reducedMotion);stage.rotate(rotating);}
-    catch {container.textContent='当前设备无法显示 3D，你仍可阅读完整档案。';container.dataset.state='unavailable';}
+    catch {
+      container.textContent='当前设备无法显示 3D，你仍可阅读完整档案。';container.dataset.state='unavailable';
+      representation.textContent='文字档案';
+      credit.textContent='阅读知识卡、比较体型或听讲解无需三维显示。';
+    }
+    dialog.querySelector<HTMLButtonElement>('#rotate-model')!.disabled = !stage;
+    dialog.querySelector<HTMLElement>('.stage-caption span:last-child')!.hidden = !stage;
     annotations.bind(undefined,stage);
     notice.hidden=!reason;notice.className='model-load-notice';
-    notice.innerHTML=reason?`<p>${escape(reason)} 当前已切换为结构示意，知识卡可以继续阅读。</p><button class="btn small" id="retry-model">重新加载原模型</button>`:'';
+    notice.innerHTML=reason?`<p>${escape(reason)} ${stage ? '当前已切换为结构示意，知识卡可以继续阅读。' : '可继续阅读文字档案。'}</p><button class="btn small" id="retry-model">重新加载原模型</button>`:'';
     notice.querySelector('#retry-model')?.addEventListener('click',()=>void loadModel());
   }
   async function loadModel() {
     const sequence=++loadSequence;
     annotations.bind(undefined,undefined);clearTimeout(loadTimer);stage?.dispose();stage=undefined;model=undefined;notice.hidden=true;
+    dialog.querySelector<HTMLButtonElement>('#rotate-model')!.disabled = false;
+    dialog.querySelector<HTMLElement>('.stage-caption span:last-child')!.hidden = false;
     container.dataset.state='loading';container.innerHTML=`<span class="model-load-status" role="status">${icon('LoaderCircle')} 正在加载三维展台</span>`;
     representation.textContent='准备模型';credit.textContent='加载完成后将显示对应模型的来源与许可。';
     let finished=false, assetKey:string|undefined;

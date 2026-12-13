@@ -1,12 +1,12 @@
 import { ReproductionBehavior, type InquiryBadgeCallback } from '../core/inquiry-badges';
 import { renderPopulation } from './population-view';
-import { compareEnvironments, comparisonCSV } from '../core/lab-comparison';
+import { compareEnvironments, comparisonCSV, repeatComparison, repeatComparisonCSV } from '../core/lab-comparison';
 import { download, escape, icon } from '../core/ui';
 
 export function mountComparison(container: HTMLElement, environment: () => { drought: number; predation: number }, onBadge?: InquiryBadgeCallback) {
   const behavior = new ReproductionBehavior();
   let lastConditions: { drought: number; predation: number; seed: number; prediction: string } | undefined;
-  container.innerHTML = `<div class="comparison-heading"><div><span class="eyebrow">让解释经得起一次对照</span><h2>同一个起点，两个环境。</h2><p>保留相同初始种群，只改变干旱强度。先预测，再运行 30 代，比较两条曲线。</p></div><span class="outline-tag">对照探究 · 独立于上方实验</span></div><div class="comparison-setup"><label for="comparison-prediction">你的预测<select id="comparison-prediction"><option value="">先选一个预测</option><option value="higher">实验组耐旱频率更高</option><option value="same">两组频率相同</option><option value="lower">实验组耐旱频率更低</option><option value="unsure">不确定，先记录结果</option></select></label><label for="comparison-seed">随机种子<input id="comparison-seed" type="number" min="0" max="4294967295" step="1" value="20261025"></label><button class="btn primary" id="run-comparison">${icon('FlaskConical',17)} 运行对照实验</button></div><p class="comparison-current" id="comparison-current"></p><p class="comparison-conditions">对照组：干旱 0%；实验组：运行时取上方干旱值。两组捕食选择相同、种群各 100、突变率 0.3%，起点与随机种子相同。0% 干旱仍含模型设定的耐旱性状成本，不能称为“无选择”。</p><div id="comparison-feedback" role="status"></div><p class="comparison-pending" id="comparison-pending" role="status" hidden>参数或预测已调整。下方仍是上一次运行的结果与记录，请重新运行。</p><div id="comparison-result"></div>`;
+  container.innerHTML = `<div class="comparison-heading"><div><h2>同一个起点，两个环境。</h2><p>保留相同初始种群，只改变干旱强度。先预测，再运行 30 代，比较两条曲线。</p></div><span class="outline-tag">对照探究 · 独立于上方实验</span></div><div class="comparison-setup"><label for="comparison-prediction">你的预测<select id="comparison-prediction"><option value="">先选一个预测</option><option value="higher">实验组耐旱频率更高</option><option value="same">两组频率相同</option><option value="lower">实验组耐旱频率更低</option><option value="unsure">不确定，先记录结果</option></select></label><label for="comparison-seed">随机种子<input id="comparison-seed" type="number" min="0" max="4294967295" step="1" value="20261025"></label><button class="btn primary" id="run-comparison">${icon('FlaskConical',17)} 运行对照实验</button></div><p class="comparison-current" id="comparison-current"></p><p class="comparison-conditions">对照组：干旱 0%；实验组：运行时取上方干旱值。两组捕食选择相同、种群各 100、突变率 0.3%，起点与随机种子相同。0% 干旱仍含模型设定的耐旱性状成本，不能称为“无选择”。</p><div id="comparison-feedback" role="status"></div><p class="comparison-pending" id="comparison-pending" role="status" hidden>参数或预测已调整。下方仍是上一次运行的结果与记录，请重新运行。</p><div id="comparison-result"></div>`;
   const refreshConditions = () => {
     const current=environment();
     container.querySelector('#comparison-current')!.innerHTML = `当前环境：实验组干旱 <strong>${Math.round(current.drought*100)}%</strong> · 两组捕食选择 <strong>${Math.round(current.predation*100)}%</strong>`;
@@ -78,6 +78,32 @@ export function mountComparison(container: HTMLElement, environment: () => { dro
       });
     }
     updateGeneration();
+    resultContainer.insertAdjacentHTML('beforeend', `
+      <section class="repeat-comparison" aria-labelledby="repeat-heading">
+        <h3 id="repeat-heading">换一个起点，结果还一样吗？</h3>
+        <p>保持本次实验的环境和代数，使用本次种子和接下来的 9 个种子，超过 4294967295 后从 0 开始。每次两组从同一种群出发。</p>
+        <button type="button" class="btn" id="repeat-comparison">${icon('RotateCcw',16)} 比较 10 次结果</button>
+        <p id="repeat-summary" role="status"></p><div id="repeat-details"></div>
+      </section>`);
+    container.querySelector('#repeat-comparison')!.addEventListener('click', event => {
+      const runs = repeatComparison(result.settings);
+      const higher = runs.filter(r => r.difference > 0).length;
+      const lower = runs.filter(r => r.difference < 0).length;
+      const differences = runs.map(r => r.difference);
+      container.querySelector('#repeat-summary')!.textContent = `第 30 代，实验组频率更高 ${higher} 次，相同 ${runs.length-higher-lower} 次，更低 ${lower} 次。实验组减去对照组，差值从 ${Math.min(...differences)} 到 ${Math.max(...differences)} 个百分点。`;
+      container.querySelector('#repeat-details')!.innerHTML = `<details class="repeat-table"><summary>查看每次的种子、频率和差值</summary>
+        <table><caption>第 30 代频率，差值单位为百分点</caption><thead><tr><th scope="col">种子</th><th scope="col">对照组</th><th scope="col">实验组</th><th scope="col">差值</th></tr></thead>
+        <tbody>${runs.map(r => `<tr><th scope="row">${r.seed}</th><td>${Math.round(r.control*100)}%</td><td>${Math.round(r.treatment*100)}%</td><td>${r.difference > 0 ? '+' : ''}${r.difference}</td></tr>`).join('')}</tbody></table></details>
+        <p>${result.settings.drought === 0 ? '两组干旱强度都为 0%，随机序列也相同，因此每次配对的差值都为 0。' : '选择一个种子重新运行，找出两条曲线最早出现差异的世代。'}这 10 次结果只描述当前模型和参数。</p>
+        <button type="button" class="btn" id="export-repeats">${icon('FileDown',16)} 导出 10 次结果 CSV</button>`;
+      container.querySelector('#export-repeats')!.addEventListener('click', () => {
+        download(`生命长河-十次对照-${result.settings.seed}.csv`, '\ufeff' + repeatComparisonCSV(runs), 'text/csv;charset=utf-8');
+      });
+      const button = event.currentTarget as HTMLButtonElement;
+      button.textContent = '已比较 10 次结果';
+      button.disabled = true;
+      container.querySelector<HTMLElement>('.repeat-table summary')!.focus({preventScroll:true});
+    });
     resultContainer.insertAdjacentHTML('beforeend', `<div class="comparison-note"><label for="comparison-note">本次运行备注（种子 ${result.settings.seed}）</label><textarea id="comparison-note" maxlength="1200" rows="3" placeholder="记录这次重跑的观察；请勿填写个人信息。"></textarea><button class="btn" id="save-comparison-note" type="button">保存本次备注</button><p class="muted">备注仅在本次活动暂存；重新运行、刷新或离开页面后会丢失，不进入永久存档。</p><p id="comparison-note-status" role="status"></p><p id="comparison-saved-note" hidden></p></div>`);
     container.querySelector('#save-comparison-note')!.addEventListener('click', () => {
       const input = container.querySelector<HTMLTextAreaElement>('#comparison-note')!;

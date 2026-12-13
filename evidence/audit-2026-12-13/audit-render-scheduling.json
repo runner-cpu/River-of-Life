@@ -1,0 +1,12 @@
+{
+  "paused": 23,
+  "zoomed": 25,
+  "obscured": 43,
+  "offscreen": 66,
+  "staticIntervalsMs": [
+    500,
+    400,
+    400
+  ],
+  "staticIntervalsProducedZeroNewFrames": true
+}

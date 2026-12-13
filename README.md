@@ -1,24 +1,32 @@
 # 生命长河 · River of Life
 
-一个可在浏览器运行的生命演化史科普馆：沿八个纪元认识 48 个生命档案，通过三维观察、证据探究和对照实验练习解释。优先按科普教育／智慧教育作品准备，兼顾数字展陈与创新实践。
+**有羽毛，就和今天的鸟一样吗？** 旋转始祖鸟化石，核对羽毛、牙齿和长骨尾的资料，再写下你能支持的结论。生命长河是一座面向小学高年级、初中学生与教师的浏览器科普馆。八个纪元、48 个生命档案和 144 道练习题串起约 35 亿年的展览。
 
-**在线体验：[https://runner-cpu.github.io/River-of-Life/](https://runner-cpu.github.io/River-of-Life/)**
+[在线体验](https://runner-cpu.github.io/River-of-Life/) · [15 分钟课堂活动](docs/competition/teaching-and-evaluation.md) · [32 页项目介绍](docs/project-introduction.pdf) · [纠错与贡献](CONTRIBUTING.md)
 
-源码仓库：[runner-cpu/River-of-Life](https://github.com/runner-cpu/River-of-Life)。直接在浏览器打开网站，无需安装、注册或启动本地服务。
+在线版免安装、免注册。最近一次公开发布核验为 **2026-11-25**。下方介绍和截图对应 **2026-12-13 本地改进版**，尚未部署。要试用新检索、分享链接和十次实验，请先按下方步骤运行本地版。
 
-**当前是已上线、可验证的科普教育原型，尚未达到原设计全部验收条件。** 已入库 13 个许可核验的外部三维模型，其余 35 个档案使用明确标注的原创结构示意。设计目标是至少 24 个合格模型；真实手机 AR、课堂用时研究与参赛成片尚待完成。详见 [交付状态](docs/delivery-status.md)。
+![生命长河首页，可从前寒武纪展景点击六个生命名称，也可跨纪元打开三个重点档案](evidence/audit-2026-12-13/journey-1440.png)
 
-## 详细项目资料
+## 从一个问题开始
 
-- [详细项目介绍](docs/project-introduction.md)：2026年11月25日补充十维核查入口；24个主题涵盖产品定位、主要模式、始祖鸟案例、课堂设计、实验数据、技术架构、验证与展示规划。
-- [排版PDF](docs/project-introduction.pdf)：2026年11月12日的历史文稿，含目录、书签、网站链接、实际截图和架构图；尚未包含11月25日修复，不能作为新版本验收证明。
-- [十维复核与改进记录](docs/audits/2026-11-25-improvement-report.md)：缺陷证据、独立复核、修复和验证状态，以及仍需真实参与者的工作。
-- [始祖鸟教师审读单](docs/competition/archaeopteryx-teacher-review.md)：单主题任务、产物、来源范围、追问与待填写意见。
-- [30维度复核](evidence/comprehensive-refinement.md)：问题、修改、证据与剩余缺口。
+| 想做什么 | 在本地版试一试 | 可以带走什么 |
+| --- | --- | --- |
+| 找到沧龙 | 在图鉴输入 `白垩纪 海洋 捕食`，打开唯一命中的档案，查看类群和来源 | 指向该展品的只读链接 |
+| 讨论始祖鸟 | 首页选「3 分钟证据探究」，记录判断、给证据归类，再解释一个新情境 | 可打印的个人记录和供同主题讨论的 JSON |
+| 看一次实验能否重复 | 实验室中预测、运行 30 代对照，再点「比较 10 次结果」 | 一对实验的逐代 CSV，以及十对实验的终点 CSV |
 
-2026年11月25日本地验证：255项单元测试、90项完整生产Chromium回归、内容与模型校验、构建及构建身份核验通过，见[本轮验收摘要](evidence/audit-2026-11-25/validation.json)。修复与发布状态见十维复核记录；11月12日的135项单元、69项浏览器及cbba61b发布为历史证据。页面侧栏的“使用指南”可按个人探索、证据活动、教师展示、实验比较选择路线。
+知识挑战会按日期和题号调整选项位置。选错时，144 条复核提示分别说明对应的错误说法该回到哪里查证。题库中正确项唯一最长的题由 120 道降至 29 道，见[前后比较](evidence/audit-2026-12-13/quiz-comparison.json)。题目难度与教学效果还需要实际试测。
 
-2026年11月25日修复版已发布，GitHub Actions构建与部署成功；线上34个文件逐字节匹配通过90项浏览器测试的CI构建，见[本次发布核验](evidence/publication-verification-2026-11-25.json)。实际站点对应 `b97206e`，后续文档提交不改变线上内容。
+## 验证与资料
+
+- [36 维综合审计与改进](docs/audits/2026-12-13-comprehensive-improvement.md)涵盖四个同类项目、取舍依据、复核步骤、界面截图和待验证项。
+- [12 月验收摘要](evidence/audit-2026-12-13/validation.json)记录 265 项单元测试及 103 项生产 Chromium 回归通过。[Firefox 和 WebKit](evidence/audit-2026-12-13/browser-smoke.json)各通过 5 项补充抽查。
+- [详细介绍](docs/project-introduction.md)与 [PDF](docs/project-introduction.pdf)同步至 2026-12-13，含 24 个章节、课堂案例、实验数据、实际画面和技术架构。
+- [始祖鸟教师审读单](docs/competition/archaeopteryx-teacher-review.md)可用于逐个问题核对证据和表述。
+- [交付状态](docs/delivery-status.md)列出未完成项。已核验 13 个外部三维模型的许可，另有 35 个原创结构示意。原目标至少 24 个合格外部模型，真机 AR、专业审校、课堂试测和参赛成片仍待完成。
+
+2026-11-25 的 `b97206e` 线上 34 个文件与当时 CI 构建逐字节匹配。已有[发布核验](evidence/publication-verification-2026-11-25.json)、[当日 255 项单元和 90 项浏览器测试](evidence/audit-2026-11-25/validation.json)、[十维复核](docs/audits/2026-11-25-improvement-report.md)和[更早的 30 维复核](evidence/comprehensive-refinement.md)可追溯历史版本。
 
 ## 启动
 
@@ -37,7 +45,8 @@ npm run build           # 内容、模型、类型检查及生产构建
 npx playwright install chromium
 npm run test:e2e         # 使用独立测试浏览器验证生产版交互
 npm run verify:build     # 记录当前构建哈希和文件预算
-npm run package:competition # 完整测试通过后，生成独立展示准备包
+npx playwright install firefox webkit  # 可选的补充抽查
+npm run test:smoke       # 独立抽查两个引擎，不替换完整 Chromium 报告
 npm run preview         # 预览 dist，通常为 http://localhost:4173
 ```
 
@@ -45,9 +54,9 @@ npm run preview         # 预览 dist，通常为 http://localhost:4173
 
 ## 怎么体验
 
-教育展示可先走两条路线：
+在本地地址末尾添加 `#species/mosasaurus` 可只读打开沧龙。添加 `#inquiry/feathers-and-evidence`、`#inquiry/sea-and-family` 或 `#inquiry/fins-and-land` 可以从对应问题开始。档案和探究的复制按钮只分享展览地址，不包含记录、答案或网址原有的查询参数。剪贴板不可用时会选中文本供手动复制。跨设备分享需要对方能访问相同版本的站点，`localhost` 只指向接收者自己的电脑。
 
-- 首页「3 分钟，做一次证据探究」：选始祖鸟、沧龙或提塔利克鱼，记录判断、观察查证、四类归类、查看关系反馈、解释新情境，最后导出可打印记录。支持文字路线；记录只在本次窗口保留，不自动评分自由文字，归类和解释不写入个人存档；个人成功导出满足条件时可记录零点行为徽章。
+- 首页「3 分钟证据探究」：选始祖鸟、沧龙或提塔利克鱼，记录判断、观察查证、四类归类、查看关系反馈、解释新情境，最后导出可打印记录。支持文字路线；记录只在本次窗口保留，不自动评分自由文字，归类和解释不写入个人存档；个人成功导出满足条件时可记录零点行为徽章。
 - 「演化实验室」下方「同一个起点，两个环境」：先预测，用相同初始种群与随机种子比较 0% 干旱和上方选定环境，查看 30 代曲线、逐代数据并导出 CSV。改变参数后需要重新运行，既有结果不会被悄悄改写。
 
 15 分钟教学方案、3 分钟展示脚本和答辩材料见 [参赛准备](docs/competition/README.md)。活动时长、目标年龄与教师反馈框架尚待真实教学试测，软件测试不代表教学成效。
@@ -88,7 +97,7 @@ npm run preview         # 预览 dist，通常为 http://localhost:4173
 - 结构示意不计入开放模型数量，不代表经过专家确认的科学复原。颜色、运动、场景尺寸为艺术表达。
 - 档案包含物种、属、较大类群和群落；章节汇集代表生命，不断言它们同地同时共存。
 - 知识来源以已核对的 C 级百科为主，部分为 B 级博物馆机构；仍须专业人工复核。
-- 三组探究补充博物馆／大学来源，并在档案显示具体核对范围；单个来源不为整张卡片的所有年代、尺寸或推断背书。
+- 当前登记 48 条 C 级百科来源与 8 条 B 级机构来源。三组探究及五个寒武纪档案显示具体核对范围。引用机构资料时请查看其支持的字段。
 
 完整来源、许可和转换记录见 [CREDITS.md](CREDITS.md)，开发与功能中的 AI 使用见 [AI_USAGE.md](AI_USAGE.md)。
 
@@ -109,13 +118,24 @@ npm run preview         # 预览 dist，通常为 http://localhost:4173
 | `docs/competition/` | 作品介绍、教学方案、展示脚本、提交缺口 |
 | `output/competition/` | 忽略入库的独立展示包，含站点、可打印说明与验证材料 |
 
+## 复核文档与展示打包
+
+应用运行无需 Python。重新排版 PDF 使用 Windows 字体 `C:/Windows/Fonts/NotoSansSC-VF.ttf` 和 Python 环境中的 `reportlab`、`Pillow`、`fonttools`、`PyMuPDF`。先完成上面的生产构建、完整回归和 `verify:build`。在 `docs/project-introduction.md` 中核实修订日期、构建摘要、数据和截图后再排版。
+
+```sh
+python -X utf8 scripts/build-project-document.py
+python -X utf8 scripts/verify-project-document.py
+```
+
+核对 `output/pdf/life-museum-project-introduction.pdf` 的分页、文字、图表和书签。确认后用 `python -X utf8 scripts/verify-project-document.py --record-reviewed SHA256` 记录该文件，将 `SHA256` 替换为上一步输出中已目视检查的 PDF 摘要。脚本同步仓库 PDF 并写入核验记录。最后运行 `npm run package:competition`，在新生成的 `output/competition/life-museum-…` 目录执行 `node serve.mjs`。站点默认使用本机 4180 端口，评审说明和项目介绍可直接从目录打开。
+
 ## 发布
 
 网站已于2026年10月30日发布到GitHub Pages：[runner-cpu.github.io/River-of-Life/](https://runner-cpu.github.io/River-of-Life/)。部署状态可在仓库的[发布工作流](https://github.com/runner-cpu/River-of-Life/actions/workflows/pages.yml)查看。
 
 推送到`main`会自动执行依赖安装、单元测试、内容/模型/类型检查、生产构建和完整浏览器回归；全部成功后发布`dist/`。也可手动运行`Publish museum`。Pages构建方式需选择GitHub Actions；相对资源路径支持仓库子目录。失败运行的验证材料会保留14天，便于定位。
 
-项目介绍与交付状态已同步上线信息；既有验收报告和独立展示包保留生成时的验证快照，历史记录中的未发布描述不代表当前状态。
+源代码见 [GitHub 仓库](https://github.com/runner-cpu/River-of-Life)。各历史验收报告和展示包仅对应生成时的版本。
 
 设计依据保存在 [docs/design-spec.md](docs/design-spec.md)。当前实现选择与未完成项在 [docs/delivery-status.md](docs/delivery-status.md)，后续可按该清单继续补齐。
 

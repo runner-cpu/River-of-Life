@@ -1,7 +1,20 @@
 import type { Source } from '../core/types';
 
+function burgessShale(taxon: string, scope: string): Source {
+  return {
+    title: `${taxon} — The Burgess Shale, Royal Ontario Museum`,
+    url: `https://burgess-shale.rom.on.ca/fossils/${taxon.toLowerCase().replaceAll(' ', '-')}/`,
+    level: 'B', checked: '2026-12-13', scope: `“Morphology”段核对了${scope}`,
+  };
+}
+
 // Scope records the passages checked; adding an institution does not certify a whole card.
 export const learningSources: Record<string, Source> = {
+  anomalocaris: burgessShale('Anomalocaris canadensis', '侧向游泳叶、成对的分节前附肢与眼部。猎物偏好与体长估算需另查。'),
+  opabinia: burgessShale('Opabinia regalis', '五只眼睛和长吻末端的抓握结构。文中体长不含长吻。'),
+  pikaia: burgessShale('Pikaia gracilens', '细长身体和解释为肌节的分段结构。不能由此确定直系祖先。'),
+  wiwaxia: burgessShale('Wiwaxia corrugata', '插在体壁上的鳞片状骨片和背刺。材料成分与亲缘位置需另查。'),
+  hallucigenia: burgessShale('Hallucigenia sparsa', '背刺与带爪的附肢。防护功能属于解释，食性仍需查证。'),
   archaeopteryx: {
     title: 'What were the first birds like? — Natural History Museum',
     url: 'https://www.nhm.ac.uk/discover/what-were-the-first-birds-like.html',

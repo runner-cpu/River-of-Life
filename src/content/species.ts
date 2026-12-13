@@ -62,22 +62,13 @@ const seeds: Seed[] = [
 ];
 
 const colors = ['#7b9b8d', '#71979b', '#849a8c', '#9a9673', '#a18d70', '#8b9578', '#9d947f', '#8e9ca3'];
-const museumPages: Record<string, string> = {
-  anomalocaris: 'anomalocaris-canadensis', opabinia: 'opabinia-regalis',
-  pikaia: 'pikaia-gracilens', wiwaxia: 'wiwaxia-corrugata', hallucigenia: 'hallucigenia-sparsa',
-};
 export const speciesRecords = seeds.map(([id, name, latin, page, chapter, period, startMya, endMya, lengthM, sizeLabel, taxonomy, diet, habitat, definition, fact, misconception, extinction, rarity, form]): Species => ({
   id, name, latin, chapter, period, startMya, endMya, lengthM, sizeLabel,
   taxonomy, diet, habitat, definition, fact, misconception, extinction, rarity, form,
   cost: { common: 20, rare: 35, star: 60 }[rarity],
   color: colors[chapter - 1]!,
   status: 'published',
-  sources: [...(learningSources[id] ? [learningSources[id]] : []), ...(museumPages[id] ? [{
-    title: `${museumPages[id]!.split('-').map((word, index) => index ? word : word[0]!.toUpperCase() + word.slice(1)).join(' ')} - The Burgess Shale`,
-    url: `https://burgess-shale.rom.on.ca/fossils/${museumPages[id]}/`,
-    level: 'B' as const,
-    checked: '2026-10-25',
-  }] : []), {
+  sources: [...(learningSources[id] ? [learningSources[id]] : []), {
     title: `${page === 'Otodus_megalodon' ? 'Megalodon' : page === 'Homo_sapiens' ? 'Human' : page.replaceAll('_', ' ')} — Wikipedia`,
     url: `https://en.wikipedia.org/wiki/${page}?useskin=vector`,
     level: 'C',

@@ -11,7 +11,7 @@ import { placeModel } from './model-placement';
 import { buildHabitat } from './habitat';
 import { frameObject } from './framing';
 import { RenderLoop } from './render-loop';
-import { layoutHotspots, type HotspotBox } from './hotspot-layout';
+import { layoutHotspots, type HotspotBox, type SceneRect } from './hotspot-layout';
 
 type Resident = { root: THREE.Group; body: THREE.Group; label: HTMLButtonElement; species: Species; origin: THREE.Vector3; phase: number; mixer?: THREE.AnimationMixer };
 let manifestPromise: Promise<ModelAsset[]> | undefined;
@@ -38,6 +38,9 @@ export class LifeScene {
   private focusTarget?: THREE.Vector3; private focusPosition?: THREE.Vector3; private dragStart = { x: 0, y: 0 }; private generation = 0;
   private loadTools = loader(); private labels = document.createElement('div'); private fpsFrames = 0; private fpsStart = 0;
   private quality = 'auto';
+  private autoFrame = true;
+  private overlays: HTMLElement[] = [];
+  private reserved: SceneRect[] = [];
   private labelSizes = new WeakMap<HTMLButtonElement,{width:number;height:number}>();
   private environment = new THREE.Group(); private inspection?: string; private inspectionFloor?: THREE.Mesh;
   private habitatBackground = new THREE.Color(); private habitatFog?: THREE.FogExp2;
@@ -48,7 +51,14 @@ export class LifeScene {
     this.isReduced = options.reducedMotion || false;
     this.quality = options.quality || 'auto';
     this.labels.className = 'scene-hotspots'; container.append(this.labels);
-    this.observer = new ResizeObserver(() => this.resize());
+    this.observer = new ResizeObserver(entries => {
+      if (entries.some(entry => entry.target === this.container)) this.resize();
+      else {
+        this.labelSizes = new WeakMap();
+        this.measureOverlays();
+        this.invalidate();
+      }
+    });
     try {
       this.renderer = new THREE.WebGLRenderer({ antialias: options.quality !== 'low', alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
       this.renderer.setPixelRatio(Math.min(devicePixelRatio, options.quality === 'low' ? 1 : innerWidth < 768 ? 1.3 : 1.7));
@@ -59,24 +69,34 @@ export class LifeScene {
       container.prepend(this.renderer.domElement);
       this.camera.position.set(10, 9, 17); this.controls = new OrbitControls(this.camera, this.renderer.domElement);
       this.controls.enableDamping = true; this.controls.dampingFactor = .06; this.controls.target.set(0, 1.2, 0); this.controls.minDistance = 5; this.controls.maxDistance = 32; this.controls.maxPolarAngle = Math.PI * .49; this.controls.minPolarAngle = .17;
-      this.controls.addEventListener('start', () => { this.focusTarget = undefined; this.focusPosition = undefined; });
+      this.controls.addEventListener('start', () => { this.autoFrame = false; this.focusTarget = undefined; this.focusPosition = undefined; });
       this.controls.addEventListener('change', this.invalidate);
       this.renderer.domElement.addEventListener('pointerdown', e => { this.dragStart = { x: e.clientX, y: e.clientY }; });
       this.renderer.domElement.addEventListener('pointerup', e => this.pick(e));
       this.renderer.domElement.addEventListener('keydown', e => {
         if (e.key === '+' || e.key === '=') this.zoom(.85);
         if (e.key === '-') this.zoom(1.18);
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); this.focusPosition=undefined;this.focusTarget=undefined; const offset = this.camera.position.clone().sub(this.controls.target); offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), e.key === 'ArrowLeft' ? -.15 : .15); this.camera.position.copy(this.controls.target).add(offset); this.invalidate(); }
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); this.autoFrame=false; this.focusPosition=undefined;this.focusTarget=undefined; const offset = this.camera.position.clone().sub(this.controls.target); offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), e.key === 'ArrowLeft' ? -.15 : .15); this.camera.position.copy(this.controls.target).add(offset); this.invalidate(); }
       });
+      this.overlays = Array.from(container.closest('.scene-card')?.querySelectorAll<HTMLElement>('[data-scene-overlay]') ?? []);
+      this.overlays.forEach(element => this.observer.observe(element));
       this.loop = new RenderLoop(container,t=>this.animate(t)); this.observer.observe(container); this.resize();
     } catch {
       container.classList.add('webgl-unavailable');
-      const fallback = document.createElement('div'); fallback.className = 'webgl-message'; fallback.textContent = '当前设备未开启 WebGL，仍可点击下方生物名称阅读知识、完成任务。'; container.append(fallback);
+      const fallback = document.createElement('div'); fallback.className = 'webgl-message'; fallback.textContent = '这台设备无法显示三维展景。选择生物名称，仍可阅读档案、比较体型和完成任务。'; container.append(fallback);
     }
   }
-  private resize() { if (!this.renderer) return; this.labelSizes=new WeakMap();const { width, height } = this.container.getBoundingClientRect(); this.renderer.setSize(width, height); this.camera.aspect = width / Math.max(height, 1); this.camera.updateProjectionMatrix(); if(this.inspection) this.inspectSpecies(this.inspection); this.invalidate(); }
+  // The classroom stage has no overlays. Measure the journey chrome only on layout changes.
+  private measureOverlays() {
+    if (!this.overlays.length) return;
+    const stage = this.container.getBoundingClientRect();
+    this.reserved = this.overlays.map(el => el.getBoundingClientRect()).filter(r => r.width && r.height)
+      .map(r => ({x: r.left - stage.left + r.width / 2, y: r.top - stage.top + r.height / 2, width:r.width, height:r.height}));
+  }
+  private resize() { if (!this.renderer) return; this.measureOverlays(); this.labelSizes=new WeakMap();const { width, height } = this.container.getBoundingClientRect(); this.renderer.setSize(width, height); this.camera.aspect = width / Math.max(height, 1); this.camera.updateProjectionMatrix(); if(this.inspection) this.inspectSpecies(this.inspection); else if (this.autoFrame && this.chapter) this.frameOverview(); this.invalidate(); }
   setChapter(chapter: Chapter, species: Species[]) {
     this.generation++; const generation = this.generation;
+    this.residents.forEach(r => this.observer.unobserve(r.label));
     this.residents.forEach(r => { r.mixer?.stopAllAction(); r.mixer?.uncacheRoot(r.body); });
     this.chapter = chapter; this.scene.remove(this.content); releaseObjectResources(this.content); this.content = new THREE.Group(); this.scene.add(this.content); this.labels.innerHTML = ''; this.residents = []; this.inspection = undefined;
     this.environment = new THREE.Group(); this.content.add(this.environment);
@@ -101,8 +121,10 @@ export class LifeScene {
       root.userData.species = s; this.content.add(root);
       const label = document.createElement('button'); label.className = 'hotspot'; label.dataset.species = s.id; label.setAttribute('aria-label', `观察${s.name}`); label.innerHTML = `<span class="hotspot-dot"></span><span>${escape(s.name)}</span>${icon('Plus', 13)}`;
       label.addEventListener('click', () => { this.focusSpecies(s.id); this.onSelect(s); }); this.labels.append(label);
+      if (this.renderer) this.observer.observe(label);
       const resident: Resident = { root, body, label, species: s, origin: root.position.clone(), phase: i * 1.8 };
       this.residents.push(resident);
+      if (!this.renderer) return;
       void getModels().then(models => {
         // Fossil slabs and teeth belong on the specimen stage, never as living animals.
         const asset = models.find(m => m.speciesId === s.id && m.representation === 'reconstruction'); if (!asset || this.destroyed || generation !== this.generation) return;
@@ -155,6 +177,7 @@ export class LifeScene {
   }
   focusSpecies(id: string) {
     const r = this.residents.find(r => r.species.id === id); if (!r || !this.controls) return;
+    this.autoFrame = false;
     const bounds = new THREE.Box3().setFromObject(r.root), size = bounds.getSize(new THREE.Vector3());
     this.focusTarget = bounds.getCenter(new THREE.Vector3());
     const distance = Math.max(5, Math.max(size.x, size.z, size.y * 1.5) * 1.9 / Math.min(this.camera.aspect, 1.4));
@@ -179,18 +202,27 @@ export class LifeScene {
     this.labels.classList.add('has-selection');
     this.invalidate();
   }
+  private frameOverview() {
+    // A fixed 40-unit orbit cap clips the outside specimens on portrait screens.
+    const fit = Math.max(1, 1.35 / this.camera.aspect);
+    this.controls.maxDistance = Math.max(40, fit * 24);
+    this.controls.target.set(0, .4, 0);
+    this.camera.position.set(9, 10, 18).multiplyScalar(fit);
+    this.controls.update();
+    this.focusTarget = this.focusPosition = undefined;
+  }
   reset() {
     this.inspection=undefined;this.container.dataset.view='overview';delete this.container.dataset.species;
     this.environment.visible=true;if(this.inspectionFloor)this.inspectionFloor.visible=false;
     this.scene.background=this.habitatBackground.clone();this.scene.fog=this.habitatFog||null;
     if(this.lighting){const {hemi,sun,rim,ocean}=this.lighting;hemi.color.set(ocean?'#c3f4e7':'#e1ece7');hemi.groundColor.set(ocean?'#263d3b':'#484b3b');hemi.intensity=ocean?1.9:1.5;sun.color.set(ocean?'#d3f1d4':'#fff0d6');sun.intensity=2.6;sun.castShadow=!ocean;sun.position.set(-8,15,9);sun.target.position.set(0,0,0);Object.assign(sun.shadow.camera,{left:-14,right:14,top:13,bottom:-13,near:1,far:45});sun.shadow.camera.updateProjectionMatrix();rim.color.set(ocean?'#58c3c7':'#c4dacc');rim.intensity=.8;}
-    if(this.controls){this.controls.minDistance=5;this.controls.maxDistance=40;}
-    const fit = Math.max(1, 1.35 / this.camera.aspect); this.focusTarget = new THREE.Vector3(0, .4, 0); this.focusPosition = new THREE.Vector3(9, 10, 18).multiplyScalar(fit);
+    this.autoFrame = true;
+    if (this.controls) { this.controls.minDistance = 5; this.frameOverview(); }
     this.labels.classList.remove('has-selection'); this.residents.forEach(item => {item.root.visible=true;item.label.hidden=false;item.label.classList.remove('selected');});
     this.invalidate();
   }
   showLabels(visible: boolean) { this.labels.classList.toggle('labels-hidden', !visible); }
-  zoom(factor: number) { if (!this.controls) return; const offset = this.camera.position.clone().sub(this.controls.target).multiplyScalar(factor); offset.clampLength(this.controls.minDistance, this.controls.maxDistance); this.camera.position.copy(this.controls.target).add(offset); this.focusPosition = undefined; this.focusTarget = undefined; this.invalidate(); }
+  zoom(factor: number) { if (!this.controls) return; this.autoFrame = false; const offset = this.camera.position.clone().sub(this.controls.target).multiplyScalar(factor); offset.clampLength(this.controls.minDistance, this.controls.maxDistance); this.camera.position.copy(this.controls.target).add(offset); this.focusPosition = undefined; this.focusTarget = undefined; this.invalidate(); }
   pause(paused: boolean) { if(this.stopped===paused)return; this.stopped = paused; this.invalidate(); }
   reducedMotion(reduced: boolean) { this.isReduced = reduced; this.invalidate(); }
   setQuality(quality: string) { this.quality = quality; if (this.renderer) { this.renderer.setPixelRatio(Math.min(devicePixelRatio, quality === 'low' ? 1 : innerWidth < 768 ? 1.3 : 1.7)); this.renderer.shadowMap.enabled = quality !== 'low'; this.invalidate(); } }
@@ -221,7 +253,7 @@ export class LifeScene {
         visibleLabels.push({label:r.label,box:{...size,x:(p.x*.5+.5)*width,y:(-p.y*.5+.5)*height,selected:r.label.classList.contains('selected')}});
       }
     });
-    layoutHotspots(visibleLabels.map(item=>item.box),width,height).forEach((box,index)=>{
+    layoutHotspots(visibleLabels.map(item=>item.box),width,height,this.reserved).forEach((box,index)=>{
       visibleLabels[index].label.style.transform=`translate(-50%,-50%) translate(${box.x}px,${box.y}px)`;
     });
     if (this.particles && !this.stopped && !this.isReduced) this.particles.rotation.y = this.elapsed * .008;

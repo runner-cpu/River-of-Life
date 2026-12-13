@@ -1,20 +1,41 @@
-export type HotspotBox = {x:number;y:number;width:number;height:number;selected:boolean};
+export type SceneRect = {x:number; y:number; width:number; height:number};
+export type HotspotBox = SceneRect & {selected:boolean};
 
-/** Keep projected name buttons close to their anchors without covering each other. */
-export function layoutHotspots(items: HotspotBox[], width:number, height:number) {
-  const result=items.map(item=>({...item})),placed:HotspotBox[]=[];
-  const order=items.map((item,index)=>({item,index})).sort((a,b)=>Number(b.item.selected)-Number(a.item.selected));
-  for(const {item,index} of order) {
-    let best={...item},bestScore=Infinity;
-    const dy=item.height+10,dx=item.width+10;
-    for(const [ox,oy] of [[0,0],[0,-dy],[0,dy],[-dx,0],[dx,0],[0,-dy*2],[0,dy*2],[-dx,-dy],[dx,-dy],[-dx,dy],[dx,dy]]) {
-      const x=Math.max(item.width/2+8,Math.min(width-item.width/2-8,item.x+ox));
-      const y=Math.max(item.height/2+8,Math.min(height-item.height/2-8,item.y+oy));
-      const overlap=placed.reduce((sum,p)=>sum+Math.max(0,(item.width+p.width)/2+6-Math.abs(x-p.x))*Math.max(0,(item.height+p.height)/2+6-Math.abs(y-p.y)),0);
-      const score=overlap*10000+(x-item.x)**2+(y-item.y)**2;
-      if(score<bestScore){bestScore=score;best={...item,x,y};}
+const gap = 6, margin = 8;
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value,max));
+
+/** Rectangles use center coordinates in stage pixels. A closest free position
+ * must line up with the anchor, the stage boundary, or an obstacle edge. */
+export function layoutHotspots(items: HotspotBox[], width:number, height:number, reserved: SceneRect[] = []) {
+  const result: HotspotBox[] = [];
+  const placed: SceneRect[] = [...reserved];
+  const order = items.map((item,index) => ({item,index})).sort((a,b) => Number(b.item.selected)-Number(a.item.selected));
+  for (const {item,index} of order) {
+    const insetX = item.width / 2 + margin, insetY = item.height / 2 + margin;
+    const x0 = clamp(item.x, insetX, width-insetX), y0 = clamp(item.y, insetY, height-insetY);
+    const xs = [x0], ys = [y0];
+    const bounds = placed.map(p => {
+      const dx = (item.width + p.width)/2 + gap, dy = (item.height + p.height)/2 + gap;
+      const left = p.x-dx, right = p.x+dx, top = p.y-dy, bottom = p.y+dy;
+      if (left >= insetX) xs.push(left);
+      if (right <= width-insetX) xs.push(right);
+      if (top >= insetY) ys.push(top);
+      if (bottom <= height-insetY) ys.push(bottom);
+      return {left,right,top,bottom};
+    });
+    let best = {...item,x:x0,y:y0}, bestScore = Infinity;
+    for (const x of xs) for (const y of ys) {
+      let score = (x-item.x)**2 + (y-item.y)**2;
+      if (score >= bestScore) continue;
+      for (const b of bounds) {
+        if (x > b.left && x < b.right && y > b.top && y < b.bottom) {
+          // Minimize intersection if a severely zoomed stage cannot fit all labels.
+          score += 1e6 * Math.min(x-b.left,b.right-x) * Math.min(y-b.top,b.bottom-y);
+        }
+      }
+      if (score < bestScore) { bestScore=score; best={...item,x,y}; }
     }
-    result[index]=best;placed.push(best);
+    result[index]=best; placed.push(best);
   }
   return result;
 }

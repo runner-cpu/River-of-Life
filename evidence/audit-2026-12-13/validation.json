@@ -1,0 +1,38 @@
+{
+  "checkedAt": "2026-12-13T13:07:21.200Z",
+  "baseline": "5e20feb14d153a113e5100fedad12dce01096633",
+  "sourceState": "Local worktree with uncommitted changes. The baseline commit predates these changes.",
+  "unitTests": 265,
+  "unitTestFiles": 28,
+  "browserTests": 103,
+  "browserDurationMs": 209846.31399999998,
+  "browserProject": "chromium",
+  "browserStats": {
+    "startTime": "2026-12-13T12:46:48.125Z",
+    "duration": 209846.31399999998,
+    "expected": 103,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "independentlyDiscoveredTests": 103,
+  "browserInventoryMatches": true,
+  "browserEvidenceGatePassed": true,
+  "releaseContentSha256": "4a98ccc7bc2c5b4b21f84c905193191560a44d17bcc248280b2d870d198ed706",
+  "releaseContentSha256AfterRun": "4a98ccc7bc2c5b4b21f84c905193191560a44d17bcc248280b2d870d198ed706",
+  "releaseContentUnchanged": true,
+  "releaseRunUnfiltered": true,
+  "serviceWorkerRevision": "a697ef95b584",
+  "screenshots": [
+    "journey-1440.png",
+    "journey-320.png",
+    "journey-390.png",
+    "replicates-1440.png",
+    "replicates-320.png",
+    "review-1440.png",
+    "review-320.png",
+    "search-1440.png",
+    "search-390.png"
+  ],
+  "scope": "Local Windows production build with Chromium using SwiftShader. No deployment, physical-device performance, screen reader, independent scientific review or classroom outcomes are established."
+}

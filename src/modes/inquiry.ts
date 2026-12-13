@@ -1,3 +1,4 @@
+import { mountShare } from './share';
 import { exportedInquiry, type InquiryBadgeCallback } from '../core/inquiry-badges';
 import { mountInquiryComparison } from './inquiry-comparison';
 import { learningSources } from '../content/learning-sources';
@@ -15,7 +16,7 @@ export function inquiryReport(session: InquirySession, explanation: string) {
   return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>生命长河 · 探究记录</title><style>body{max-width:780px;margin:40px auto;padding:24px;font:16px/1.9 system-ui;color:#203d37}h1{font-size:28px}section{border-top:1px solid #ccd5cb;margin-top:24px;padding-top:16px}p{white-space:pre-wrap}small{color:#52644f}@media print{body{margin:0;padding:0}}</style><h1>${escape(a.title)}</h1><p>学习目标：${escape(a.objective)}</p><small>课堂活动临时记录 · 不含姓名／账号 · 不写入个人图鉴。此记录不是标准化测验，也不能单独证明教学成效。</small>${(['initial','evidence','transfer'] as const).map((key,index) => `<section><h2>${['起初的判断','证据选择','新情境解释'][index]}</h2><p>${escape(a[key].prompt)}</p><p>本次选择：${escape(session.answers[key] === undefined ? '未记录' : a[key].options[session.answers[key]!])}</p>${key !== 'initial' && session.answers[key] !== undefined ? `<p>与本活动参考解释${session.answers[key] === a[key].correct ? '一致' : '尚不一致'}。</p>` : ''}<p>参考解释：${escape(a[key].explanation)}</p></section>`).join('')}<section><h2>证据归类（独立新增栏目）</h2><p>归类参照：${escape(session.classificationProposition)}</p>${a.cards.map(card => `<p>${escape(card.text)}：${escape(categories[session.classifications[card.id]])}<br>来源引用：${escape(card.sourceRef)}<br>核对范围：${escape(card.scope)}</p>`).join('')}</section><section><h2>我的解释</h2><p>${escape(explanation.trim() || '本次没有填写文字解释。')}</p><small>文字解释由学习者填写，未作自动评分；请由教师核对“观点—证据—理由”是否连贯。</small></section><section><h2>证据来源与边界</h2><p>${escape(a.observations.join('\n'))}</p><a href="${escape(a.source.url)}">[${a.source.level}] ${escape(a.source.title)}</a><p>核对范围：${escape(a.source.scope)}</p><p>查看方式：${session.observation === 'model' ? '打开过三维档案' : '使用文字证据'}。模型配色、姿态和舞台位置不能替代化石证据。</p></section></html>`;
 }
 
-export function openInquiry(species: Species[], onSpecimen: (specimen: Species) => void, onBadge?: InquiryBadgeCallback) {
+export function openInquiry(species: Species[], onSpecimen: (specimen: Species) => void, onBadge?: InquiryBadgeCallback, initialId?: string) {
   const { dialog, close } = modal('用证据，重新认识生命', '<div id="inquiry-content"></div>', true);
   dialog.classList.add('inquiry-dialog');
   const host = dialog.querySelector<HTMLElement>('#inquiry-content')!;
@@ -41,7 +42,8 @@ export function openInquiry(species: Species[], onSpecimen: (specimen: Species) 
     if (!session) return;
     const state = session, a = state.activity;
     const phaseIndex = ['initial','observe','evidence','graph','transfer','complete'].indexOf(state.phase);
-    host.innerHTML = `<div class="inquiry-top"><button class="text-btn" id="inquiry-choose">${icon('ArrowLeft',15)} 选择其他主题</button><span>${escape(a.skill)} · ${phaseIndex + 1} / 6</span></div><ol class="inquiry-steps" aria-label="探究进度">${['作出判断','观察与查证','归类证据','关系反馈','迁移解释','留下记录'].map((title,index) => `<li ${index === phaseIndex ? 'aria-current="step"' : ''} class="${index <= phaseIndex ? 'reached' : ''}"><span>${index+1}</span>${title}</li>`).join('')}</ol><p class="inquiry-boundary">本次活动仅临时保存；关闭或刷新前请导出记录。</p><div id="inquiry-step"></div>`;
+    host.innerHTML = `<div class="inquiry-top"><button class="text-btn" id="inquiry-choose">${icon('ArrowLeft',15)} 选择其他主题</button><div class="exhibit-share"></div><span>${escape(a.skill)} · ${phaseIndex + 1} / 6</span></div><ol class="inquiry-steps" aria-label="探究进度">${['作出判断','观察与查证','归类证据','关系反馈','迁移解释','留下记录'].map((title,index) => `<li ${index === phaseIndex ? 'aria-current="step"' : ''} class="${index <= phaseIndex ? 'reached' : ''}"><span>${index+1}</span>${title}</li>`).join('')}</ol><p class="inquiry-boundary">本次活动仅临时保存；关闭或刷新前请导出记录。</p><div id="inquiry-step"></div>`;
+    mountShare(host.querySelector<HTMLElement>('.exhibit-share')!, {kind:'inquiry', id:a.id});
     host.querySelector('#inquiry-choose')!.addEventListener('click', choose);
     const step = host.querySelector<HTMLElement>('#inquiry-step')!;
     if (state.phase === 'observe') {
@@ -147,6 +149,8 @@ export function openInquiry(species: Species[], onSpecimen: (specimen: Species) 
     }
     dialog.querySelector('.modal-body')!.scrollTop = 0; focusHeading();
   }
-  choose();
+  const initial = inquiries.find(a => a.id === initialId);
+  if (initial) { session = new InquirySession(initial); render(); }
+  else choose();
   return { dialog, close };
 }

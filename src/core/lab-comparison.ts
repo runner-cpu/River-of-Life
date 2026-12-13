@@ -19,3 +19,25 @@ export function comparisonCSV(result: ReturnType<typeof compareEnvironments>) {
   const header = 'generation,control_frequency,treatment_frequency,seed,control_drought,treatment_drought,predation,mutation,population';
   return header + '\n' + result.rows.map(row => [row.generation,row.control,row.treatment,result.settings.seed,0,result.settings.drought,result.settings.predation,result.mutation,result.population].join(',')).join('\n') + '\n';
 }
+
+/** Include the displayed run, then vary only the seed across nine more paired runs. */
+export function repeatComparison(settings: ComparisonSettings) {
+  return Array.from({length:10}, (_, index) => {
+    const seed = index === 0 ? settings.seed : (settings.seed + index) >>> 0;
+    const result = compareEnvironments({...settings, seed});
+    const last = result.rows.at(-1)!;
+    return {
+      seed, ...last, difference: Math.round((last.treatment - last.control) * 100),
+      controlDrought: result.controlDrought, drought: result.settings.drought, predation: result.settings.predation,
+      mutation: result.mutation, population: result.population,
+    };
+  });
+}
+
+/** Export the recorded endpoints only. Frequencies are fractions, differences are percentage points. */
+export function repeatComparisonCSV(runs: ReturnType<typeof repeatComparison>) {
+  const header = 'seed,generation,control_frequency,treatment_frequency,difference_pp,control_drought,treatment_drought,predation,mutation,population';
+  const rows = runs.map(r => [r.seed, r.generation, r.control, r.treatment, r.difference,
+    r.controlDrought, r.drought, r.predation, r.mutation, r.population].join(','));
+  return [header, ...rows, ''].join('\n');
+}

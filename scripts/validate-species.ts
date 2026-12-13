@@ -2,7 +2,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { species, speciesRecords } from '../src/content/species';
 import { chapters } from '../src/content/chapters';
-import { questions } from '../src/content/questions';
+import { questions, reviewHint } from '../src/content/questions';
 import { inquiries } from '../src/content/inquiries';
 import type { ModelAsset } from '../src/core/types';
 
@@ -50,6 +50,7 @@ for (const entry of speciesRecords) {
   for (const source of entry.sources) {
     check(nonempty(source.title) && isHttps(source.url), `${entry.id}: source needs a title and accessible HTTPS address`);
     check(['A', 'B', 'C'].includes(source.level), `${entry.id}: D/unverified source blocks release`);
+    if (source.level === 'A' || source.level === 'B') check(nonempty(source.scope), `${entry.id}: academic and museum sources need a verification scope`);
     check(/^\d{4}-\d{2}-\d{2}$/.test(source.checked)
       && Number.isFinite(Date.parse(`${source.checked}T00:00:00Z`))
       && new Date(`${source.checked}T00:00:00Z`).toISOString().slice(0, 10) === source.checked
@@ -70,6 +71,7 @@ for (const question of questions) {
   check(allowedFields.has(question.field), `${question.id}: invalid knowledge field`);
   check(question.options.length >= 3 && question.options.every(nonempty) && new Set(question.options).size === question.options.length, `${question.id}: invalid or repeated options`);
   check(Number.isInteger(question.correct) && question.correct >= 0 && question.correct < question.options.length, `${question.id}: correct index out of bounds`);
+  check(question.options.every((_, index) => index === question.correct || nonempty(reviewHint(question,index))), `${question.id}: missing option review prompt`);
   if (entry) {
     check(question.options[question.correct] === entry[question.field], `${question.id}: correct answer differs from linked card field`);
     check(question.explanation.includes(entry[question.field]), `${question.id}: explanation does not anchor to card`);

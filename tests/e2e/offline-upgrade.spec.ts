@@ -182,6 +182,18 @@ test('legacy fallback A/A and A/B sessions preserve both real progress replicas 
     expect(await prepare(a1)).toBe(false);
     museum.state.online = true; await context.setOffline(false); expect(await prepare(a1)).toBe(true);
     museum.state.online = false; await context.setOffline(true);
+    // The cached predecessor in this fixture predates Web Locks. Model a newer
+    // predecessor's lock attempt in the same temporary preview before B starts.
+    const lockAcquired = await a1.evaluate(async () => {
+      if (!navigator.locks) return false;
+      return new Promise<boolean>(resolve => {
+        void navigator.locks.request('life-museum-progress-writer', {ifAvailable:true}, lock => {
+          resolve(!!lock);
+          if (lock) return new Promise<void>(() => {});
+        });
+      });
+    });
+    expect(lockAcquired).toBe(false);
     const b = await context.newPage(); await b.goto(museum.origin); await expect(b.locator('main')).toHaveText('B');
     await b.evaluate(id=>window.testStore.observe(id),third);
     const latest = await replicas(observer); expect(JSON.parse(latest.local!).observed).toEqual([first,third]);

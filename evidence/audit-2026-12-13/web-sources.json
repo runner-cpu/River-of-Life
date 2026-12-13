@@ -1,0 +1,167 @@
+{
+  "scope": "Selected public sources reviewed on 2026-12-13, HTTPS GET. Response hashes and text checks are retrieval evidence only, not traffic or endorsement. Dynamic page bytes can change.",
+  "results": [
+    {
+      "name": "同类展馆",
+      "url": "https://leon-made-this.work/museum/en/",
+      "checkedAt": "2026-12-13T13:34:58.969Z",
+      "status": 200,
+      "title": "Prehistoric Animal Museum for Kids | Free Interactive 3D Exhibits",
+      "contentSHA256": "e4bef32cbe6e1dc08a50f459935f6756f9d3621f8611d0b94fa280a83837394c",
+      "termsInResponse": [
+        "60 exhibits",
+        "Share Stegosaurus"
+      ]
+    },
+    {
+      "name": "OneZoom 教育入口",
+      "url": "https://www.onezoom.org/education",
+      "checkedAt": "2026-12-13T13:34:59.788Z",
+      "status": 200,
+      "title": "OneZoom web software: Education tools",
+      "contentSHA256": "1749c2c4c04374b7e980971022b4d6dffd19ee8636b47affdceca8420e180e69",
+      "termsInResponse": [
+        "museum display",
+        "treasure hunt"
+      ]
+    },
+    {
+      "name": "OneZoom 教学材料",
+      "url": "https://www.onezoom.org/education/educational_materials",
+      "checkedAt": "2026-12-13T13:35:01.755Z",
+      "status": 200,
+      "title": "OneZoom web software: Educational materials",
+      "contentSHA256": "5bc3841f8b562bbbc70568f8ca2dff4ed14c509d5456c939dbe12a3dfcd7d065",
+      "termsInResponse": [
+        "educational materials"
+      ]
+    },
+    {
+      "name": "OneZoom 首页",
+      "url": "https://www.onezoom.org/",
+      "checkedAt": "2026-12-13T13:35:04.305Z",
+      "status": 200,
+      "title": "OneZoom web software Tree of Life Explorer",
+      "contentSHA256": "341ceaf6b2a471483c74ed3cbf531a9e540454783740c07477da59598b9ea0c7",
+      "termsInResponse": [
+        "2,228,001",
+        "guided tour"
+      ]
+    },
+    {
+      "name": "iNaturalist 帮助",
+      "url": "https://help.inaturalist.org/en/support/solutions/articles/151000170738-how-to-use-inaturalist-search-urls",
+      "checkedAt": "2026-12-13T13:35:05.448Z",
+      "status": 200,
+      "title": "How to use iNaturalist Search URLs : iNaturalist Help",
+      "contentSHA256": "250ee1e1456c35194a4f81de12f1f0f2e634e80a0cad7813ace0725e219e3ca8",
+      "termsInResponse": [
+        "Searching with Multiple Params",
+        "single taxon"
+      ]
+    },
+    {
+      "name": "iNaturalist 官网",
+      "url": "https://www.inaturalist.org/",
+      "checkedAt": "2026-12-13T13:35:05.279Z",
+      "status": 200,
+      "title": "A Community for Naturalists · iNaturalist",
+      "contentSHA256": "d8c36f3bb4f918f3399b09f0e90bd619e38e98418e2bc9b528778c584fe834cf",
+      "termsInResponse": [
+        "300M",
+        "observations contributing"
+      ]
+    },
+    {
+      "name": "PhET 教学研究",
+      "url": "https://phet.colorado.edu/en/about",
+      "checkedAt": "2026-12-13T13:35:04.773Z",
+      "status": 200,
+      "title": "What is PhET? A short introduction to the PhET simulations",
+      "contentSHA256": "1fcc480b9495d9a33c998d7275ecc4ccaaf1988925c9ea8a18cebb6dd234cbda",
+      "termsInResponse": [
+        "student interviews",
+        "observation"
+      ]
+    },
+    {
+      "name": "PhET 自然选择",
+      "url": "https://phet.colorado.edu/en/simulations/natural-selection",
+      "checkedAt": "2026-12-13T13:35:04.869Z",
+      "status": 200,
+      "title": "Natural Selection | Genetics • Mutation • Selection | PhET Simulations",
+      "contentSHA256": "0003c61b3402390f943a2f8681cd528c3967d586df5ea76f0ebe9ea0a2ad080c",
+      "termsInResponse": [
+        "Natural Selection"
+      ]
+    },
+    {
+      "name": "PhET 演示",
+      "url": "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_en.html",
+      "checkedAt": "2026-12-13T13:35:06.204Z",
+      "status": 200,
+      "title": "&#8234;Natural Selection&#8236;",
+      "contentSHA256": "373ecaf177059cb0f01373f4b53a2726461abc6c537098e19d4abf457ea8bfd2",
+      "termsInResponse": [
+        "Pedigree",
+        "Proportions",
+        "Mutation"
+      ]
+    },
+    {
+      "name": "anomalocaris-canadensis",
+      "url": "https://burgess-shale.rom.on.ca/fossils/anomalocaris-canadensis/",
+      "checkedAt": "2026-12-13T13:35:06.578Z",
+      "status": 200,
+      "title": "Anomalocaris canadensis - The Burgess Shale",
+      "contentSHA256": "8ea78597f153635fcba6b5d277986855c8df18b0c5f88e5a6f8e16868813ba44",
+      "termsInResponse": [
+        "Morphology"
+      ]
+    },
+    {
+      "name": "opabinia-regalis",
+      "url": "https://burgess-shale.rom.on.ca/fossils/opabinia-regalis/",
+      "checkedAt": "2026-12-13T13:35:06.576Z",
+      "status": 200,
+      "title": "Opabinia regalis - The Burgess Shale",
+      "contentSHA256": "c0da52f0256eb3bc14a89f21e9f90bc25f1cdbd1ade77dbd751ef1cdb1e23119",
+      "termsInResponse": [
+        "Morphology"
+      ]
+    },
+    {
+      "name": "pikaia-gracilens",
+      "url": "https://burgess-shale.rom.on.ca/fossils/pikaia-gracilens/",
+      "checkedAt": "2026-12-13T13:35:06.574Z",
+      "status": 200,
+      "title": "Pikaia gracilens - The Burgess Shale",
+      "contentSHA256": "c59cb73888b05fcdd3e9ff151e4efc3170fe4f11114617693dd48731ede991dc",
+      "termsInResponse": [
+        "Morphology"
+      ]
+    },
+    {
+      "name": "wiwaxia-corrugata",
+      "url": "https://burgess-shale.rom.on.ca/fossils/wiwaxia-corrugata/",
+      "checkedAt": "2026-12-13T13:35:06.998Z",
+      "status": 200,
+      "title": "Wiwaxia corrugata - The Burgess Shale",
+      "contentSHA256": "42c3863d3e96b939954aec0bfe2781b75d3300ffca11aeeebe1253bb66ce84b5",
+      "termsInResponse": [
+        "Morphology"
+      ]
+    },
+    {
+      "name": "hallucigenia-sparsa",
+      "url": "https://burgess-shale.rom.on.ca/fossils/hallucigenia-sparsa/",
+      "checkedAt": "2026-12-13T13:35:06.999Z",
+      "status": 200,
+      "title": "Hallucigenia sparsa - The Burgess Shale",
+      "contentSHA256": "653519954071554a267ae797738806a22eb893fb546309e7f393cf0f68c87ef6",
+      "termsInResponse": [
+        "Morphology"
+      ]
+    }
+  ]
+}

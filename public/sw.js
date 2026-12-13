@@ -126,6 +126,9 @@ async function servingCache(event, current) {
 // lasts for this realm, including asynchronous callbacks and BFCache restoration.
 function startLegacyPreview(html, labelPreview) {
   const saveKey = 'life-museum-save-v1';
+  // Temporary previews must never reserve the origin's writer lock. The
+  // predecessor falls back to its built-in read-only path before it starts.
+  Object.defineProperty(navigator, 'locks', { value: undefined, configurable: false });
   const temporary = new Map();
   try {
     const saved = window.localStorage.getItem(saveKey);

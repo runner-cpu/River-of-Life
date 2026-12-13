@@ -2,6 +2,7 @@
 
 Uses ReportLab and embedded Noto Sans SC fonts. The site does not depend on Python.
 """
+from datetime import date
 from pathlib import Path
 import re
 import html
@@ -15,7 +16,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.enums import TA_LEFT
 from reportlab.platypus import (
     BaseDocTemplate, PageTemplate, Frame, Paragraph, Spacer, PageBreak,
-    NextPageTemplate, Table, TableStyle, Image, KeepTogether,
+    NextPageTemplate, Table, TableStyle, Image, KeepTogether, CondPageBreak,
 )
 from reportlab.platypus.tableofcontents import TableOfContents
 from PIL import Image as PILImage
@@ -23,6 +24,11 @@ from PIL import Image as PILImage
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'output/pdf/life-museum-project-introduction.pdf'
 SOURCE = ROOT / 'docs/project-introduction.md'
+MARKDOWN = SOURCE.read_text(encoding='utf-8')
+revision = re.search(r'^\*\*修订日期 (\d{4}-\d{2}-\d{2})\*\*$', MARKDOWN, re.M)
+if not revision:
+    raise ValueError('Missing document revision date')
+DOCUMENT_DATE = date.fromisoformat(revision[1])
 OUT.parent.mkdir(parents=True, exist_ok=True)
 FONT_DIR = Path('C:/Windows/Fonts')
 FONT_CACHE = ROOT / 'tmp/pdfs/fonts'
@@ -51,6 +57,8 @@ styles = {
                            textColor=INK, spaceAfter=10, wordWrap='CJK', allowWidows=0, allowOrphans=0),
     'heading': ParagraphStyle('heading', fontName='NotoSCBold', fontSize=22, leading=32,
                               textColor=INK, spaceAfter=21, keepWithNext=True, wordWrap='CJK'),
+    'subheading': ParagraphStyle('subheading', fontName='NotoSCBold', fontSize=15, leading=24,
+                                 textColor=GREEN, spaceAfter=10, keepWithNext=True),
     'cell': ParagraphStyle('cell', fontName='NotoSC', fontSize=9.2, leading=15.6,
                            textColor=INK, wordWrap='CJK'),
     'th': ParagraphStyle('th', fontName='NotoSCBold', fontSize=9.4, leading=15.6,
@@ -69,7 +77,8 @@ def inline(text):
     result = re.sub(r'`([^`]+)`', r'<font color="#325E47">\1</font>', result)
     result = re.sub(r'\[([^\]]+)\]\((https?://[^\s)]+)\)',
                     r'<link href="\2" color="#325E47"><u>\1</u></link>', result)
-    return result
+    # Repository paths are resolved in the editable companion, not on the public site.
+    return re.sub(r'\[([^\]]+)\]\([^\s)]+\)', r'\1', result)
 
 
 def page_art(canvas, doc):
@@ -77,7 +86,7 @@ def page_art(canvas, doc):
     canvas.setFillColor(MUTED)
     canvas.setFont('NotoSC', 8)
     canvas.drawString(LEFT, PAGE_H - 34, '生命长河  /  RIVER OF LIFE')
-    canvas.drawRightString(PAGE_W - RIGHT, PAGE_H - 34, '项目介绍 · 2026.11.12')
+    canvas.drawRightString(PAGE_W - RIGHT, PAGE_H - 34, f'项目介绍 · {DOCUMENT_DATE:%Y.%m.%d}')
     canvas.setStrokeColor(LINE)
     canvas.line(LEFT, PAGE_H - 44, PAGE_W - RIGHT, PAGE_H - 44)
     canvas.line(LEFT, 35, PAGE_W - RIGHT, 35)
@@ -139,13 +148,13 @@ def cover_art(canvas, doc):
         canvas.linkURL(url, (LEFT, y - 3, LEFT + pdfmetrics.stringWidth(text, 'NotoSC', 9.5), y + 12), relative=0)
     canvas.setFillColor(colors.HexColor('#E9EFE2'))
     canvas.roundRect(LEFT, 122, WIDTH, 75, 7, fill=1, stroke=0)
-    p = Paragraph('网站入口已上线；功能以所列本地构建为准。<br/>专业审校、真实课堂研究、真机AR及正式参赛成片仍待完成。',
+    p = Paragraph('本地改进版已通过软件回归，尚未部署。在线入口指向此前发布的展馆。<br/>专业审校、真实课堂研究、真机AR及正式参赛成片仍待完成。',
                   ParagraphStyle('covernote', fontName='NotoSC', fontSize=10, leading=19, textColor=INK))
     p.wrap(WIDTH - 28, 60)
     p.drawOn(canvas, LEFT + 14, 143)
     canvas.setFont('NotoSC', 9)
     canvas.setFillColor(MUTED)
-    canvas.drawString(LEFT, 65, '文档更新  2026年11月12日')
+    canvas.drawString(LEFT, 65, f'文档更新  {DOCUMENT_DATE.year}年{DOCUMENT_DATE.month}月{DOCUMENT_DATE.day}日')
     canvas.drawRightString(PAGE_W - RIGHT, 65, '项目源码与验证记录配套文档')
     canvas.restoreState()
 
@@ -238,13 +247,18 @@ toc.tableStyle = TableStyle([
 toc.dotsMinLevel = 0
 story.append(toc)
 story.append(Spacer(1, 15))
-story.append(Paragraph('口径说明：功能与数字均为当前版本快照；“已验证”仅覆盖所列方法和环境。目标、设计假设及待办均明确标注，不能混同为完成结果。', styles['caption']))
+story.append(Paragraph('本版记录本地构建与历史发布的区别。正文中的仓库资料可从配套 Markdown 文稿打开。', styles['caption']))
 
-lines = SOURCE.read_text(encoding='utf-8').splitlines()
+lines = MARKDOWN.splitlines()
 i = 0
 while i < len(lines):
     line = lines[i].strip()
     if not line or line.startswith('# '):
+        i += 1
+        continue
+    if line.startswith('### '):
+        story.append(CondPageBreak(230))
+        story.append(Paragraph(inline(line[4:]), styles['subheading']))
         i += 1
         continue
     if line.startswith('## '):

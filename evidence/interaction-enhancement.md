@@ -141,7 +141,7 @@ submission-readiness保留14项四段说明（已有证据、尚缺什么、最�
 
 当前发布内容SHA256为 f6d695033f650b161bee7cd54d0e059ddcaa66cd02b02f589fa434dbb38d3718；index SHA256为 155b1289b63869d00575b71b257a12bbee1b156d8f7c3788709c824036a2fb97。JS/CSS gzip 557442字节、app 437555字节、非模型 643943字节；13模型 11989972字节。与工作树历史构建相比仅首页12处CRLF转为LF，其余31个发布文件逐字节相同。为使发布验收对应完全一致的产物，已重新完成全套浏览器测试。
 
-32页PDF与正文Markdown保持已逐页审查的内容及原始哈希；文内构建数据是标明日期的历史快照，[文档核验](project-document-verification.json) 单列 documentBuildSnapshot 与当前发布构建，避免混用。
+32页PDF与正文Markdown保持已逐页审查的内容及原始哈希；文内构建数据是标明日期的历史快照，[文档核验](history/2026-11-12/project-document-verification.json) 单列 documentBuildSnapshot 与当前发布构建，避免混用。
 
 
 ## 2026-11-12 最终发布结果

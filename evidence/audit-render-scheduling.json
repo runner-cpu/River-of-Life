@@ -1,8 +1,8 @@
 {
-  "paused": 80,
-  "zoomed": 82,
-  "obscured": 101,
-  "offscreen": 125,
+  "paused": 23,
+  "zoomed": 25,
+  "obscured": 43,
+  "offscreen": 66,
   "staticIntervalsMs": [
     500,
     400,

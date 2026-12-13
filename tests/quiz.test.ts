@@ -1,12 +1,45 @@
 import { describe, expect, it } from 'vitest';
-import { questions } from '../src/content/questions';
+import { questions, reviewHint } from '../src/content/questions';
 import { species } from '../src/content/species';
-import { quizRound, timelineRound } from '../src/core/quiz';
+import { choiceOrder, quizRound, timelineRound } from '../src/core/quiz';
 import { quizFeedbackSources } from '../src/modes/quiz';
 import { GameStore } from '../src/core/store';
 
 const options = { kind: 'quick', chapter: 1, unlockedChapters: [1], answered: [], mistakes: [], day: '2026-11-25' };
 describe('quiz coverage without changing answer identity', () => {
+  it('keeps all original choice IDs and a reproducible daily presentation', () => {
+    for (const q of questions) {
+      const order = choiceOrder(q, options.day);
+      expect(order).toEqual(choiceOrder(q, options.day));
+      expect([...order].sort()).toEqual([0,1,2,3]);
+    }
+    expect(new Set(questions.map(q => choiceOrder(q, options.day).indexOf(q.correct))).size).toBe(4);
+  });
+  it('gives distinct option-specific review prompts, independent of field and display order', () => {
+    for (const specimen of species) {
+      const hints = new Map<string,string>();
+      for (const q of questions.filter(q => q.speciesId === specimen.id)) {
+        for (const index of choiceOrder(q, options.day)) {
+          const hint = reviewHint(q,index);
+          if (index === q.correct) { expect(hint).toBeUndefined(); continue; }
+          expect(hint).toMatch(/.{6,}[。？]$/);
+          const option = q.options[index];
+          if (hints.has(option)) expect(hint).toBe(hints.get(option));
+          hints.set(option,hint!);
+        }
+      }
+      expect(new Set(hints.values()).size).toBe(3);
+    }
+    const q = questions.find(q => q.speciesId === 'cyanobacteria')!;
+    expect(reviewHint(q,q.options.findIndex(text => text.includes('叶绿体')))).toContain('细胞核');
+  });
+  it('keeps the strictly longest and shortest choice heuristics below one third of the bank', () => {
+    for (const direction of [1,-1]) {
+      const matches = questions.filter(q => q.options.every((option,i) =>
+        i === q.correct || direction * (q.options[q.correct].length - option.length) > 0));
+      expect(matches.length).toBeLessThan(questions.length/3);
+    }
+  });
   it('selects one question per species, prioritizes unattempted fields on later rounds and preserves rewards', () => {
     const store = new GameStore(species, questions, { persist: false });
     const first = quizRound(questions, options);

@@ -1,0 +1,142 @@
+[
+  {
+    "file": "annotations.test.ts",
+    "passed": 3,
+    "status": "passed"
+  },
+  {
+    "file": "build-identity.test.ts",
+    "passed": 1,
+    "status": "passed"
+  },
+  {
+    "file": "competition-materials.test.ts",
+    "passed": 4,
+    "status": "passed"
+  },
+  {
+    "file": "discovery.test.ts",
+    "passed": 5,
+    "status": "passed"
+  },
+  {
+    "file": "epoch-audio.test.ts",
+    "passed": 6,
+    "status": "passed"
+  },
+  {
+    "file": "epoch-scene.test.ts",
+    "passed": 12,
+    "status": "passed"
+  },
+  {
+    "file": "epoch-timeline.test.ts",
+    "passed": 14,
+    "status": "passed"
+  },
+  {
+    "file": "framing.test.ts",
+    "passed": 6,
+    "status": "passed"
+  },
+  {
+    "file": "hotspot-layout.test.ts",
+    "passed": 2,
+    "status": "passed"
+  },
+  {
+    "file": "inquiry-badges.test.ts",
+    "passed": 4,
+    "status": "passed"
+  },
+  {
+    "file": "inquiry-comparison.test.ts",
+    "passed": 7,
+    "status": "passed"
+  },
+  {
+    "file": "inquiry-record.test.ts",
+    "passed": 14,
+    "status": "passed"
+  },
+  {
+    "file": "inquiry.test.ts",
+    "passed": 6,
+    "status": "passed"
+  },
+  {
+    "file": "lab-comparison.test.ts",
+    "passed": 5,
+    "status": "passed"
+  },
+  {
+    "file": "lab.test.ts",
+    "passed": 4,
+    "status": "passed"
+  },
+  {
+    "file": "model-placement.test.ts",
+    "passed": 2,
+    "status": "passed"
+  },
+  {
+    "file": "offline.test.ts",
+    "passed": 8,
+    "status": "passed"
+  },
+  {
+    "file": "population-view.test.ts",
+    "passed": 3,
+    "status": "passed"
+  },
+  {
+    "file": "progress-access.test.ts",
+    "passed": 6,
+    "status": "passed"
+  },
+  {
+    "file": "progress-import.test.ts",
+    "passed": 10,
+    "status": "passed"
+  },
+  {
+    "file": "quiz.test.ts",
+    "passed": 18,
+    "status": "passed"
+  },
+  {
+    "file": "relationships.test.ts",
+    "passed": 5,
+    "status": "passed"
+  },
+  {
+    "file": "release-evidence.test.ts",
+    "passed": 32,
+    "status": "passed"
+  },
+  {
+    "file": "render-loop.test.ts",
+    "passed": 3,
+    "status": "passed"
+  },
+  {
+    "file": "resource-lifetime.test.ts",
+    "passed": 6,
+    "status": "passed"
+  },
+  {
+    "file": "service-worker.test.ts",
+    "passed": 9,
+    "status": "passed"
+  },
+  {
+    "file": "specimen-readonly.test.ts",
+    "passed": 2,
+    "status": "passed"
+  },
+  {
+    "file": "store.test.ts",
+    "passed": 68,
+    "status": "passed"
+  }
+]

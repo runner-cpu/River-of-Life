@@ -52,3 +52,16 @@ export function timelineRound(species: Species[], unlockedChapters: number[], cu
   }
   return chosen.sort((a, b) => a.startMya - b.startMya);
 }
+
+/** Shuffle presentation only. The store scores original indices and historical question IDs. */
+export function choiceOrder(question: Question, day: string) {
+  let seed = Number(day.replace(/\D/g, ''));
+  for (const char of question.id) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619);
+  const random = seeded(seed >>> 0);
+  const order = question.options.map((_,index) => index);
+  for (let i=order.length-1; i>0; i--) {
+    const j = Math.floor(random() * (i+1));
+    [order[i],order[j]] = [order[j],order[i]];
+  }
+  return order;
+}

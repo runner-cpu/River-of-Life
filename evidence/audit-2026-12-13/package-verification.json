@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-13T14:03:07.705711+00:00",
+  "package": {
+    "folder": "output/competition/life-museum-2026-12-13T13-59-45-372Z",
+    "fileHashesVerified": 123,
+    "localReferencesVerified": 174,
+    "documentPages": 32,
+    "pdfSha256": "5fc065acea755618f52d5371c7cbccda6b64b702d5834ea2b6dd3ec557036817",
+    "siteSha256": "4a98ccc7bc2c5b4b21f84c905193191560a44d17bcc248280b2d870d198ed706",
+    "siteFiles": 34,
+    "archive": "output/competition/life-museum-2026-12-13T13-59-45-372Z.zip",
+    "zipBytes": 12927747,
+    "zipSha256": "67cd9bb82fb67445838d180f6b1630a8dda395ebc49752b78b1f478b77a85b7b",
+    "zipEntries": 124,
+    "zipCrcVerified": true,
+    "uncompressedContentsMatch": true
+  },
+  "localPreview": {
+    "checkedAt": "2026-12-13T14:02:18.295Z",
+    "releaseContentSha256": "4a98ccc7bc2c5b4b21f84c905193191560a44d17bcc248280b2d870d198ed706",
+    "siteFilesVerifiedOverHTTP": 34,
+    "homepage": 200,
+    "browser": "Chromium 156.0.8078.4",
+    "checks": [
+      "Six hotspots and three featured exhibits",
+      "Mosasaurus shared exhibit read-only",
+      "Mosasaurus only after combined search",
+      "Shared Archaeopteryx inquiry initial question",
+      "All 10 endpoint differences match recorded sample",
+      "Four sections in the packaged HTML guide"
+    ],
+    "errors": [],
+    "failed": [],
+    "warnings": [
+      "[.WebGL-0x16a40041f600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x16a401b82e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ]
+  },
+  "scope": "本地展示包在本机 4181 端口验证。对照清单逐文件核对 34 个 HTTP 响应，检查全部 ZIP 条目的 CRC 与解压内容。ZIP 多出的第 124 个文件为清单本身。Windows 无头 Chromium 使用 SwiftShader，控制台出现 ReadPixels 性能提示。真机 GPU、AR、外部部署和课堂效果不在本次检查范围。"
+}

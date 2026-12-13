@@ -1,0 +1,17 @@
+{
+  "method": "Compared the baseline question generator with the current generator against the same card fields. JS UTF-16 length, strict maxima and minima excluding ties.",
+  "baseline": "5e20feb14d153a113e5100fedad12dce01096633",
+  "before": {
+    "total": 144,
+    "strictLongest": 120,
+    "strictShortest": 1,
+    "uniqueDistractors": 144
+  },
+  "after": {
+    "total": 144,
+    "strictLongest": 29,
+    "strictShortest": 31,
+    "uniqueDistractors": 144
+  },
+  "aligned": 144
+}
